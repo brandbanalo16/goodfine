@@ -3,87 +3,97 @@ import Link from 'next/link'
 
 export type CtaCardType = {
   icon: string
-  isGrow?: boolean
+  title: string
   text: string
   buttonText: string
   isPrimaryButton: boolean
   link: string
 }
 
-export type CtaBadgeType = {
-  icon: string
-  text: string
-}
-
 const ctaCardData: CtaCardType[] = [
   {
-    icon: 'tabler:crown',
-    text: 'Your membership is more than a test.',
-    buttonText: "See What's Included",
+    icon: 'tabler:package',
+    title: 'Explore Product Catalog',
+    text: 'Browse our complete range of wood stains, PU coatings, NC paints, and thinners.',
+    buttonText: 'View All Products',
     isPrimaryButton: true,
-    link: '/contact',
+    link: '/products',
   },
   {
-    icon: 'tabler:star',
-    isGrow: true,
-    text: 'Skip the confusion. Talk to a professional today.',
-    buttonText: 'Talk to a Health Export',
+    icon: 'tabler:messages',
+    title: 'Custom Formulation & Wholesale',
+    text: 'Request wholesale pricing, tailored shades, or technical application datasheets.',
+    buttonText: 'Request a Quote',
     isPrimaryButton: false,
     link: '/contact',
   },
 ]
 
-const ctaBadgeData: CtaBadgeType[] = [
-  {
-    icon: 'tabler:xbox-x-filled',
-    text: 'Cancel any time',
-  },
+const ctaBadgeData = [
   {
     icon: 'tabler:shield-check-filled',
-    text: 'Secure payment',
+    text: 'Batch-Certified Quality',
+  },
+  {
+    icon: 'tabler:truck-delivery',
+    text: 'Nationwide Delivery',
+  },
+  {
+    icon: 'tabler:headset',
+    text: 'Direct Technical Advisory',
   },
 ]
 
 const Cta = () => {
   return (
-    <section className="relative size-full overflow-hidden py-20 md:py-25 lg:py-35">
-      <div className="container max-w-236!">
-        <div className="mx-auto mb-12.5 max-w-200 text-center">
-          <div className="text-primary mb-2.5 text-sm">(Start your journey)</div>
-          <h2 className="text-4xl lg:text-5xl">
-            Today's choices define, <span className="text-default-400">tomorrow's health</span>
+    <section className="relative size-full overflow-hidden pb-20 md:pb-28">
+      <div className="container max-w-5xl">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <div className="text-primary mb-2 text-xs font-bold uppercase tracking-widest">
+            Partner With Goodfine
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-default-950 leading-[1.2]">
+            Ready to enhance your next <span className="text-default-400">woodworking project?</span>
           </h2>
+          <p className="mt-3 text-sm sm:text-base text-default-600">
+            Whether running high-volume furniture production or crafting bespoke residential interiors, Goodfine delivers finishes you can trust.
+          </p>
         </div>
 
-        <div className="grid gap-7.5 lg:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {ctaCardData.map((card, index) => {
-            const buttonClass = card.isPrimaryButton ? 'bg-primary text-default-950 hover:bg-white' : 'bg-default-950 text-white hover:bg-primary'
-
+            const buttonClass = card.isPrimaryButton
+              ? 'bg-primary text-default-950 hover:bg-default-950 hover:text-white'
+              : 'bg-default-950 text-white hover:bg-primary hover:text-default-950'
             return (
-              <div key={index} className="border-default-300 h-full rounded-xl border p-5">
-                <div className="mb-10 flex items-center gap-5">
-                  <div className={`bg-default-100 flex size-12.5 items-center justify-center rounded-md ${card.isGrow ? 'grow' : ''}`}>
-                    <Icon icon={card.icon} className="text-primary size-8" />
+              <div
+                key={index}
+                className="bg-default-100/70 border border-default-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xs transition-all duration-300 hover:border-primary/40 hover:bg-default-100"
+              >
+                <div>
+                  <div className="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-5">
+                    <Icon icon={card.icon} className="size-6" />
                   </div>
-
-                  <div className="text-default-950">{card.text}</div>
+                  <h3 className="text-xl font-bold text-default-950 mb-2">{card.title}</h3>
+                  <p className="text-sm text-default-600 leading-relaxed mb-8">{card.text}</p>
                 </div>
 
-                <div className="grid">
-                  <Link href={card.link} className={`inline-flex items-center justify-center gap-2.5 rounded-md px-7.5 py-5 text-lg transition-all ${buttonClass}`}>
-                    {card.buttonText}
-                  </Link>
-                </div>
+                <Link
+                  href={card.link}
+                  className={`${buttonClass} inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300 shadow-xs`}
+                >
+                  {card.buttonText}
+                </Link>
               </div>
             )
           })}
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-7.5">
-          {ctaBadgeData.map((badge, index) => (
-            <div key={index} className="flex items-center gap-1.5">
-              <Icon icon={badge.icon} className="size-5" />
-              <div className="text-sm">{badge.text}</div>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 border-t border-default-200/80 pt-6 text-xs text-default-500">
+          {ctaBadgeData.map((badge, idx) => (
+            <div key={idx} className="flex items-center gap-2">
+              <Icon icon={badge.icon} className="text-primary size-4.5" />
+              <span className="font-medium text-default-700">{badge.text}</span>
             </div>
           ))}
         </div>

@@ -5,27 +5,37 @@ export type TestimonialType = {
   quote: string
   author: string
   role: string
+  company: string
   image: StaticImageData
 }
 
 const testimonialData: TestimonialType = {
-  quote: "“I've spent years bouncing between doctors without real answers. Function gave me a full picture of my health, and the data-backed insights changed everything. I finally understand what's going on with my body.”",
-  author: 'Daniel K.,',
-  role: 'Member',
+  quote:
+    '“We switched our workshop finishing line to Goodfine wood stains and PU clear coats over two years ago. The grain clarity and finish depth on our solid teak furniture have been exceptional, and our finishing team loves the consistent drying times.”',
+  author: 'Rameshwar Sharma',
+  role: 'Production Director',
+  company: 'Artisan Woodcraft & Fine Furniture, Jodhpur',
   image: author4,
 }
 
 const Testimonial = () => {
   return (
-    <section className="relative size-full overflow-hidden pb-20 md:pb-25 lg:pb-35">
+    <section className="relative size-full overflow-hidden py-16 md:py-24">
       <div className="container">
-        <div className="mx-auto max-w-225 text-center">
-          <h3 className="mb-10 text-[22px]">{testimonialData.quote}</h3>
-          <div className="inline-flex items-center gap-5">
-            <Image src={testimonialData.image} alt="Avatar Image" className="size-12.5 rounded-full" />
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="flex justify-center text-primary mb-4">
+            <span className="text-4xl font-serif">“</span>
+          </div>
+          <blockquote className="mb-8 text-xl sm:text-2xl font-medium text-default-950 font-serif leading-relaxed">
+            {testimonialData.quote}
+          </blockquote>
+          <div className="inline-flex items-center gap-4 text-left">
+            <Image src={testimonialData.image} alt={testimonialData.author} className="size-13 rounded-full object-cover border-2 border-primary/40 shadow-sm" />
             <div>
-              <h3 className="mb-1 text-xl">{testimonialData.author}</h3>
-              <div className="text-sm">{testimonialData.role}</div>
+              <h3 className="text-base font-bold text-default-950">{testimonialData.author}</h3>
+              <div className="text-xs text-default-500">
+                {testimonialData.role} • <span className="text-primary font-medium">{testimonialData.company}</span>
+              </div>
             </div>
           </div>
         </div>

@@ -1,75 +1,102 @@
 import aboutImage2 from '@/assets/images/other/about-image-02.png'
-import areaChart from '@/assets/images/other/area-chart.svg'
 import iconDark from '@/assets/images/other/icon-dark.svg'
-import symptom1 from '@/assets/images/symptoms/1.png'
-import symptom2 from '@/assets/images/symptoms/2.png'
-import symptom3 from '@/assets/images/symptoms/3.png'
-import symptom4 from '@/assets/images/symptoms/4.png'
-import Image, { StaticImageData } from 'next/image'
+import { Icon } from '@iconify/react'
+import Image from 'next/image'
 import Link from 'next/link'
 
-export type DoctorFeatureType = {
+export type StandardFeatureType = {
   title: string
-  image: StaticImageData
+  desc: string
+  icon: string
 }
 
-const doctorFeatureData: DoctorFeatureType[] = [
-  { title: 'Expert-Led approach', image: symptom1 },
-  { title: 'Clinically proven methods', image: symptom2 },
-  { title: 'Personalized insights', image: symptom3 },
-  { title: 'A lifetime of knowledge', image: symptom4 },
+const standardFeatureData: StandardFeatureType[] = [
+  {
+    title: 'Precision Chemical Engineering',
+    desc: 'Formulated for balanced viscosity, high solid content, and deep substrate bonding.',
+    icon: 'tabler:flask',
+  },
+  {
+    title: 'Batch-to-Batch Consistency',
+    desc: 'Every drum and pack is color-matched and calibrated for uniform workshop results.',
+    icon: 'tabler:color-filter',
+  },
+  {
+    title: 'Craftsman-Oriented Application',
+    desc: 'Engineered for smooth spray, brush, and wiping application with minimal defect risks.',
+    icon: 'tabler:tools',
+  },
+  {
+    title: 'Long-Term Durability & Clarity',
+    desc: 'Built to resist everyday wear, surface scratches, and environmental fading.',
+    icon: 'tabler:shield-check',
+  },
 ]
 
 const Doctors = () => {
   return (
-    <section className="relative size-full overflow-hidden py-20 md:py-25 lg:py-35">
+    <section className="relative size-full overflow-hidden py-16 md:py-24 lg:py-28">
       <div className="container-fluid">
-        <div className="mb-5 grid gap-10 lg:mb-7.5 lg:grid-cols-2 lg:gap-25">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
           <div>
-            <h2 className="mb-5 text-4xl md:text-[46px] lg:text-[50px]">
-              Developed with <span className="text-default-400">top doctors</span>
+            <span className="text-primary text-xs font-bold uppercase tracking-widest block mb-2">
+              Industrial Excellence
+            </span>
+            <h2 className="mb-5 text-3xl font-medium sm:text-4xl lg:text-5xl leading-[1.2]">
+              Engineered with <span className="text-default-400">master chemists &amp; finishers</span>
             </h2>
-            <p className="text-default-950 mb-37.5">Every part of our health program is created in collaboration with leading physicians, specialists, and researchers in functional and preventive medicine.</p>
+            <p className="text-default-600 mb-8 text-base leading-relaxed">
+              Every Goodfine wood coating solution is formulated in consultation with seasoned finishing masters, furniture builders, and industrial chemical engineers. We prioritize clarity, grain enhancement, and reliable application times.
+            </p>
 
-            <div className="border-default-300 rounded-2xl border p-7.5">
-              <div className="grid gap-5 md:grid-cols-2">
-                {doctorFeatureData.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-2.5 rounded-lg bg-white p-1.25">
-                    <Image src={feature.image} alt="Sympoms Image" className="size-9 rounded" />
-                    <div>{feature.title}</div>
+            <div className="border-default-200 bg-default-50 rounded-2xl border p-6 sm:p-8">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {standardFeatureData.map((feature, index) => (
+                  <div key={index} className="flex items-start gap-3 rounded-xl bg-white p-4 border border-default-200/80 shadow-xs">
+                    <div className="size-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                      <Icon icon={feature.icon} className="size-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-semibold text-default-950">{feature.title}</h4>
+                      <p className="text-xs text-default-500 mt-0.5 leading-normal">{feature.desc}</p>
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-7.5 grid">
-                <Link href="/contact" className="bg-primary text-default-950 group inline-flex items-center justify-center gap-2.5 rounded-md px-7.5 py-5 text-lg transition-all">
-                  Contact Us
-                  <i className="flex size-5 items-center justify-center transition-all duration-700 group-hover:rotate-180">
-                    <Image src={iconDark} alt="Icon" />
-                  </i>
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-default-200/80 pt-6">
+                <div>
+                  <h4 className="text-sm font-semibold text-default-950">Need custom shade matching?</h4>
+                  <p className="text-xs text-default-500">We formulate tailored wood stains and industrial coating batches.</p>
+                </div>
+                <Link
+                  href="/contact"
+                  className="bg-primary text-default-950 group inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-default-950 hover:text-white shrink-0"
+                >
+                  <span>Talk to Our Team</span>
+                  <span className="flex size-4 items-center justify-center transition-all duration-700 group-hover:rotate-180">
+                    <Image src={iconDark} alt="" className="size-3.5" />
+                  </span>
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="relative flex size-full items-center justify-center overflow-hidden rounded-lg px-17.5 py-12.5 [flex-flow:column]">
-            <Image src={aboutImage2} alt="Step Image" className="absolute inset-0 z-0" />
+          <div className="relative flex min-h-[420px] lg:min-h-[520px] size-full items-center justify-center overflow-hidden rounded-3xl p-8 sm:p-12">
+            <Image src={aboutImage2} alt="Goodfine Workshop Finishing" fill className="object-cover object-center" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#3c2219]/90 via-[#3c2219]/40 to-transparent"></div>
 
-            <div className="absolute inset-0 z-0 bg-[linear-gradient(180deg,#3c2219,transparent_50%,#3c2219)]"></div>
-
-            <div className="inset-auto z-10 flex w-full flex-col items-center justify-center rounded-lg p-7.5">
-              <Image src={areaChart} alt="Dashboard" className="mb-7.5 h-75 w-full" />
-
-              <div className="flex items-center justify-around gap-6 text-sm">
-                <div className="flex items-center gap-1.5">
-                  <span className="bg-default-50 size-3 rounded-full"></span>
-                  <span className="text-default-50 text-base">Lab testing</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="bg-primary size-3 rounded-full"></span>
-                  <span className="text-primary text-base">Annual checkup</span>
-                </div>
+            <div className="relative z-10 mt-auto w-full rounded-2xl bg-white/95 p-6 backdrop-blur-md shadow-lg border border-white/50">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="size-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="text-xs font-bold uppercase tracking-wider text-default-950">Industrial Grade Testing</span>
               </div>
+              <h3 className="text-lg font-semibold text-default-950 font-serif">
+                Crafted for Furniture, Cabinets, and Architectural Timber
+              </h3>
+              <p className="mt-1 text-xs text-default-600 leading-relaxed">
+                Tested across multiple natural wood species including Teak, Walnut, Sheesham, Oak, and engineered veneer substrates.
+              </p>
             </div>
           </div>
         </div>

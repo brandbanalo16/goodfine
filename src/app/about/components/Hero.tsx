@@ -1,5 +1,7 @@
 import pageBanner from '@/assets/images/bg/page-banner.png'
+import { Icon } from '@iconify/react'
 import Image from 'next/image'
+import Link from 'next/link'
 
 const Hero = () => {
   return (
@@ -8,15 +10,34 @@ const Hero = () => {
         <Image src={pageBanner} alt="" fill priority sizes="100vw" className="object-cover object-center" />
       </div>
 
-      <div className="relative z-10 mx-auto mt-10 w-full max-w-[1440px] px-5 md:mt-10 md:px-10 lg:mt-6">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-white/80">
+          <Link href="/home" className="transition-colors hover:text-white">
+            Home
+          </Link>
+          <Icon icon="tabler:chevron-right" className="size-3.5 text-white/60" />
+          <span aria-current="page" className="font-semibold text-white">
+            About Us
+          </span>
+        </nav>
+
         <div className="grid gap-8 md:grid-cols-3 md:items-end">
           <div className="md:col-span-2">
-            <h1 className="text-default-50 mb-2.5 text-[47px] font-medium lg:text-[70px]">About Healia</h1>
-            <p className="text-default-300 max-w-82">
-              Your Healia starts with <span className="text-primary">125+</span> lab tests. Here is everything we test.
+            <span className="bg-primary/20 border-white/20 text-white mb-3 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold backdrop-blur-sm uppercase tracking-wider">
+              <Icon icon="tabler:shield-check" className="text-primary size-4" />
+              Decades of Wood Finishing Expertise
+            </span>
+            <h1 className="text-default-50 mb-2.5 text-4xl sm:text-5xl lg:text-[68px] font-medium leading-[1.1]">
+              About Goodfine
+            </h1>
+            <p className="text-default-300 max-w-xl text-base sm:text-lg leading-relaxed">
+              Pioneering specialized wood coatings, stains, thinners, and architectural finishes engineered to elevate the character and longevity of timber.
             </p>
           </div>
-          <p className="text-default-300 text-lg leading-[1.3] md:text-[22px]/[1.3em]">We believe that healthcare shouldn't just be about treating symptoms — it should be about uncovering the root causes and helping you live your healthiest life.</p>
+
+          <p className="text-default-300 text-base leading-relaxed md:text-[20px]/[1.35em] border-l-2 border-primary/50 pl-4 py-1">
+            We believe that wood finishing is both an exact science and a fine craft — designed to reveal the natural grain while providing long-lasting industrial protection.
+          </p>
         </div>
       </div>
     </section>

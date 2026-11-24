@@ -7,7 +7,9 @@ import Testimonial from '@/app/about/components/Testimonial'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: { absolute: 'About Us | Goodfine Premium Wood Coatings & Industrial Finishes' },
+  description:
+    'Learn about Goodfine, formerly Vikas Chemicals — pioneering high-performance wood coatings, stains, thinners, and decorative finishes for furniture manufacturers and architects.',
 }
 
 const Page = () => {
@@ -15,9 +17,9 @@ const Page = () => {
     <>
       <Hero />
       <Mission />
-      <Testimonial />
-      <Team />
       <Doctors />
+      <Team />
+      <Testimonial />
       <Cta />
     </>
   )

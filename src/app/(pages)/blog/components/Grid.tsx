@@ -74,58 +74,6 @@ const Grid = () => {
         <div className="mb-10 grid gap-5 md:grid-cols-3">
           <div className="col-span-3">
             <div className="grid grid-cols-7 gap-5">
-              {/* Featured Blog */}
-              {featuredItem && (
-                <div className="col-span-3">
-                  <div className="group relative h-full rounded-2xl bg-white">
-                    <Link href="/blog-details" className="absolute inset-0 z-1"></Link>
-
-                    <div className="grid h-full grid-cols-2">
-                      <div className="flex h-full flex-col items-start gap-5 p-5">
-                        <div className="bg-primary inline-flex rounded px-2.5 py-1 text-base text-white">Featured</div>
-
-                        <p className="text-primary">
-                          {featuredItem.category} <span className="text-sm">{featuredItem.date}</span>
-                        </p>
-                        <h2 className="mb-5 text-[22px]">{featuredItem.title}</h2>
-
-                        <p className="mt-auto">{featuredItem.description}</p>
-                      </div>
-
-                      <div className="overflow-hidden rounded-e-2xl">
-                        <Image src={featuredItem.image} alt={featuredItem.title} className="size-full overflow-hidden object-cover transition-all duration-500 group-hover:scale-110" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Side Columns */}
-              <div className="col-span-4">
-                <div className="grid gap-5 md:grid-cols-2">
-                  {columnItems.map((item) => (
-                    <div key={item.image.src}>
-                      <div className="group relative rounded-2xl bg-white">
-                        <Link href="/blog-details" className="absolute inset-0 z-1"></Link>
-                        <div className="h-75 overflow-hidden rounded-t-2xl">
-                          <Image src={item.image} alt={item.title} className="size-full overflow-hidden object-cover transition-all duration-500 group-hover:scale-110" />
-                        </div>
-
-                        <div className="p-5">
-                          <div className="mb-5 flex items-center gap-2.5">
-                            <div className="bg-default-100 text-primary rounded-full px-4 py-1 text-sm">{item.category}</div>
-                            <p>{item.date}</p>
-                          </div>
-
-                          <h2 className="mb-5 text-[22px]">{item.title}</h2>
-
-                          <p>{item.description}</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
 

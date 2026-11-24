@@ -52,7 +52,9 @@ const ProductsLanding = () => {
             <h2 id="categories-title" className="text-default-950 mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
               Explore Our Wood Coating Products
             </h2>
-            <p className="text-default-600 mt-3 max-w-2xl leading-relaxed">Browse Good Fine categories and open a dedicated page for available campaign product information.</p>
+            <p className="text-default-600 mt-3 max-w-2xl leading-relaxed">
+              Browse all {productCategories.reduce((total, category) => total + category.productCount, 0)} Good Fine products across {productCategories.length} categories, with dedicated product information and enquiry details.
+            </p>
           </div>
           <label className="relative block w-full md:max-w-xs">
             <span className="sr-only">Search product categories</span>
@@ -87,7 +89,7 @@ const ProductsLanding = () => {
                     ))}
                   </ul>
                   <span className="border-default-200 text-default-950 mt-6 inline-flex items-center justify-between border-t pt-4 text-sm font-semibold">
-                    Explore Products
+                    View Product Details
                     <span className="bg-default-50 group-hover:bg-primary flex size-9 items-center justify-center rounded-full transition">
                       <Icon icon="tabler:arrow-up-right" className="size-5" />
                     </span>
@@ -117,7 +119,7 @@ const ProductsLanding = () => {
               <h2 id="lifestyle-title" className="mt-3 text-3xl leading-tight font-semibold text-white sm:text-4xl">
                 Bring your next wood project to life.
               </h2>
-              <p className="mt-4 max-w-xl leading-relaxed text-white/80">Explore the range or view the available Premium Wood Finish product information.</p>
+              <p className="mt-4 max-w-xl leading-relaxed text-white/80">{'Explore the range, browse individual product information, or view Premium Wood Finish.'}</p>
             </div>
             <Link href="/products/premium-wood-finish#enquiry" className="bg-primary text-default-950 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold transition hover:bg-white">
               Get in Touch
