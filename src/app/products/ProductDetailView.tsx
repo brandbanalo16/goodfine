@@ -16,10 +16,7 @@ type ProductDetailViewProps = {
 }
 
 export default function ProductDetailView({ category, product, categoryVisual }: ProductDetailViewProps) {
-  const [selectedImageIdx, setSelectedImageIdx] = useState(0)
   const [selectedVariant, setSelectedVariant] = useState(product.slug)
-  const [selectedPackSize, setSelectedPackSize] = useState('1 Litre')
-  const [quantity, setQuantity] = useState(1)
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [activeFaq, setActiveFaq] = useState<number | null>(0)
 
@@ -93,7 +90,7 @@ export default function ProductDetailView({ category, product, categoryVisual }:
   const categoryVariants = category.products
 
   // Pack sizes
-  const availablePackSizes = ['500 ml', '1 Litre', '4 Litre', '20 Litre Drum']
+  const availablePackSizes = ['500 ml', '1 Litre', '20 Litre Drum']
 
   // Handle inquiry submit
   const handleInquirySubmit = (e: FormEvent) => {
@@ -101,8 +98,6 @@ export default function ProductDetailView({ category, product, categoryVisual }:
     const summary = [
       `Enquiry for: ${product.product_name} (${category.category_name})`,
       `Selected Shade/Variant: ${selectedVariant}`,
-      `Pack Size: ${selectedPackSize}`,
-      `Quantity: ${quantity}`,
       `Name: ${clientName}`,
       `Company: ${companyName || 'Not specified'}`,
       `Phone: ${phone}`,
@@ -186,8 +181,8 @@ export default function ProductDetailView({ category, product, categoryVisual }:
           <div className="lg:col-span-6 space-y-4">
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[#e2d5c5] bg-white shadow-[0_12px_40px_-20px_rgba(60,34,25,0.12)]">
               <Image
-                src={gallery[selectedImageIdx]?.src || categoryVisual.image}
-                alt={gallery[selectedImageIdx]?.alt || product.product_name}
+                src={gallery[0]?.src || categoryVisual.image}
+                alt={gallery[0]?.alt || product.product_name}
                 fill
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -201,28 +196,6 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                   Industrial Grade
                 </span>
               </div>
-              <div className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-                {selectedImageIdx + 1} / {gallery.length} • {gallery[selectedImageIdx]?.label}
-              </div>
-            </div>
-
-            {/* Thumbnail Row */}
-            <div className="grid grid-cols-4 gap-3 sm:gap-4">
-              {gallery.map((item, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setSelectedImageIdx(idx)}
-                  className={`group relative aspect-square overflow-hidden rounded-xl border-2 bg-white transition-all ${
-                    selectedImageIdx === idx ? 'border-primary ring-2 ring-primary/20 scale-[1.02]' : 'border-[#e8ddd0] hover:border-default-400 opacity-70 hover:opacity-100'
-                  }`}
-                >
-                  <Image src={item.src} alt={item.alt} fill sizes="120px" className="object-cover object-center" />
-                  <span className="absolute inset-x-0 bottom-0 bg-black/50 p-1 text-[10px] font-medium text-white text-center truncate">
-                    {item.label}
-                  </span>
-                </button>
-              ))}
             </div>
 
             {/* Quality Note */}
@@ -302,16 +275,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                         <Link
                           key={item.slug}
                           href={`/products/category/${category.slug}/${item.slug}`}
-                          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all flex items-center gap-1.5 ${
-                            isActive
-                              ? 'bg-default-950 text-white shadow-sm ring-2 ring-primary/40'
-                              : 'bg-white border border-[#e2d5c5] text-default-700 hover:border-primary hover:text-primary hover:bg-[#fffcf7]'
-                          }`}
+                          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all flex items-center gap-1.5 ${isActive
+                            ? 'bg-default-950 text-white shadow-sm ring-2 ring-primary/40'
+                            : 'bg-white border border-[#e2d5c5] text-default-700 hover:border-primary hover:text-primary hover:bg-[#fffcf7]'
+                            }`}
                         >
                           <span
-                            className={`size-2 rounded-full ${
-                              isActive ? 'bg-primary' : 'bg-default-300'
-                            }`}
+                            className={`size-2 rounded-full ${isActive ? 'bg-primary' : 'bg-default-300'
+                              }`}
                           />
                           {item.product_name.replace(category.category_name, '').trim() || item.product_name}
                         </Link>
@@ -321,59 +292,10 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                 </div>
               )}
 
-              {/* Packaging / Pack Sizes Selection */}
-              <div className="mt-6 pt-5 border-t border-[#e8ddd0]">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-default-600">
-                    Packaging Size Choice
-                  </span>
-                  <span className="text-xs text-default-500">Commercial & Retail packs</span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {availablePackSizes.map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setSelectedPackSize(size)}
-                      className={`rounded-xl border py-2.5 px-3 text-center text-xs font-semibold transition-all ${
-                        selectedPackSize === size
-                          ? 'border-primary bg-primary/10 text-default-950 ring-1 ring-primary'
-                          : 'border-[#ded1c0] bg-white text-default-700 hover:border-default-400'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Quantity & CTA Buttons */}
+              {/* CTA Buttons */}
               <div className="mt-8 pt-6 border-t border-[#e8ddd0] space-y-4">
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                  {/* Quantity selector */}
-                  <div className="flex items-center justify-between sm:justify-start border border-[#ded1c0] bg-white rounded-xl px-3 py-2 w-full sm:w-auto">
-                    <span className="text-xs font-medium text-default-500 mr-3">Qty:</span>
-                    <button
-                      type="button"
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="size-7 rounded-lg bg-default-100 hover:bg-default-200 flex items-center justify-center text-default-800"
-                    >
-                      <Icon icon="tabler:minus" className="size-4" />
-                    </button>
-                    <span className="w-10 text-center font-bold text-sm text-default-950">{quantity}</span>
-                    <button
-                      type="button"
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="size-7 rounded-lg bg-default-100 hover:bg-default-200 flex items-center justify-center text-default-800"
-                    >
-                      <Icon icon="tabler:plus" className="size-4" />
-                    </button>
-                  </div>
-
-                  {/* Pricing notice */}
-                  <div className="text-xs text-default-500">
-                    Direct manufacturer wholesale & trade pricing available on enquiry.
-                  </div>
+                <div className="text-xs text-default-500">
+                  Direct manufacturer wholesale & trade pricing available on enquiry.
                 </div>
 
                 {/* Primary CTA Buttons */}
@@ -486,7 +408,7 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                   </div>
                   <div className="flex justify-between py-1.5 border-b border-[#ebdcc9]">
                     <dt className="text-default-500 font-medium">Standard Pack Sizes</dt>
-                    <dd className="font-semibold text-default-900">500ml, 1L, 4L, 20L</dd>
+                    <dd className="font-semibold text-default-900">500ml, 1L, 20L</dd>
                   </div>
                   <div className="flex justify-between py-1.5 border-b border-[#ebdcc9]">
                     <dt className="text-default-500 font-medium">Application Method</dt>
@@ -688,12 +610,12 @@ export default function ProductDetailView({ category, product, categoryVisual }:
             {(product.application_process.length > 0
               ? product.application_process
               : [
-                  'Prepare and sand the wooden substrate along the wood grain.',
-                  'Wipe clean all dust, oil, and loose wood particles.',
-                  'Test application on a representative scrap piece to verify shade.',
-                  'Apply evenly using recommended spray or wiping tools.',
-                  'Allow required drying time before applying protective clear topcoat.',
-                ]
+                'Prepare and sand the wooden substrate along the wood grain.',
+                'Wipe clean all dust, oil, and loose wood particles.',
+                'Test application on a representative scrap piece to verify shade.',
+                'Apply evenly using recommended spray or wiping tools.',
+                'Allow required drying time before applying protective clear topcoat.',
+              ]
             ).map((step, idx) => (
               <div
                 key={idx}
@@ -709,12 +631,12 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                   {idx === 0
                     ? 'Surface Preparation'
                     : idx === 1
-                    ? 'Surface Cleaning'
-                    : idx === 2
-                    ? 'Shade & Sample Test'
-                    : idx === 3
-                    ? 'Uniform Application'
-                    : 'Drying & Topcoating'}
+                      ? 'Surface Cleaning'
+                      : idx === 2
+                        ? 'Shade & Sample Test'
+                        : idx === 3
+                          ? 'Uniform Application'
+                          : 'Drying & Topcoating'}
                 </h3>
                 <p className="text-sm text-default-600 leading-relaxed">{step}</p>
               </div>
@@ -789,9 +711,8 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                     <span>{faq.question}</span>
                     <Icon
                       icon={isOpen ? 'tabler:minus' : 'tabler:plus'}
-                      className={`size-5 shrink-0 text-primary transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
+                      className={`size-5 shrink-0 text-primary transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
                   {isOpen && (
@@ -832,7 +753,7 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                   <div>
                     <h4 className="text-xs font-bold uppercase text-default-500">Selected Product</h4>
                     <p className="font-semibold text-default-950 text-sm">
-                      {product.product_name} • {selectedPackSize} (Qty: {quantity})
+                      {product.product_name}
                     </p>
                   </div>
                 </div>
@@ -989,11 +910,10 @@ export default function ProductDetailView({ category, product, categoryVisual }:
               <Link
                 key={item.slug}
                 href={`/products/category/${category.slug}/${item.slug}`}
-                className={`group flex flex-col justify-between rounded-2xl border p-5 transition-all ${
-                  isCurrent
-                    ? 'border-primary bg-white ring-2 ring-primary/20 shadow-md'
-                    : 'border-[#e2d5c5] bg-white hover:-translate-y-1 hover:border-default-400 hover:shadow-lg'
-                }`}
+                className={`group flex flex-col justify-between rounded-2xl border p-5 transition-all ${isCurrent
+                  ? 'border-primary bg-white ring-2 ring-primary/20 shadow-md'
+                  : 'border-[#e2d5c5] bg-white hover:-translate-y-1 hover:border-default-400 hover:shadow-lg'
+                  }`}
               >
                 <div>
                   <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#f5ede2] mb-4">
