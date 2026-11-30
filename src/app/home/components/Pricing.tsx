@@ -17,73 +17,68 @@ export type FaqItem = {
 
 const faqData: FaqItem[] = [
   {
-    question: 'What makes Healia different from traditional lab testing?',
-    answer: 'Healia offers a smarter, data-driven approach to lab testing - combining results, insights, and personalized guidance in one seamless platform for better health decisions.',
+    question: 'What wood paint and coating products do you manufacture?',
+    answer: 'As a specialized wood paint manufacturer, Goodfine produces high-performance Wood Coatings, PU Paint (Polyurethane), NC Paint (Nitrocellulose), Wood Stains, defect-correcting Wood Fillers, and premium Retarder Thinners for spray and brush applications.',
   },
   {
-    question: 'Do I need a doctor’s referral to get started?',
-    answer: 'No referral needed! You can book your test directly with Healia. We handle everything from lab scheduling to delivering your results in a simple, easy-to-understand format.',
+    question: 'How do PU Paint and NC Paint differ in wood finishing?',
+    answer: 'PU Paint (Polyurethane) provides superior surface hardness, UV resistance, and water/chemical durability, making it ideal for exterior doors, kitchen cabinets, and luxury furniture. NC Paint dries rapidly with excellent clarity and easy touch-up properties, making it highly preferred for production speed in modular furniture lines.',
   },
   {
-    question: 'How often should I get tested?',
-    answer: 'Testing frequency depends on your age, health status, and risk factors. Regular check-ups help detect issues early and keep you proactive about your health.',
+    question: 'What is the role of specialized Retarder Thinner in wood paint application?',
+    answer: 'Our specialized packing thinners and retarder thinners control evaporation rates during high-humidity or warm conditions. This prevents moisture blushing (whitening), guarantees uniform atomization in spray equipment, and achieves a smooth, mirror-like glossy or satin sheen.',
   },
   {
-    question: 'How long does it take to receive my results?',
-    answer: 'Results are typically available within a few days, so you can quickly review and take action on your health insights.',
+    question: 'Do you supply bulk quantities directly to furniture factories and wholesale dealers?',
+    answer: 'Yes. We are a direct bulk wood paint supplier providing factory-wholesale pricing, technical data sheets, and custom batch delivery across India in 500ml, 1 Litre, 4 Litre, and 20 Litre industrial drum pack sizes.',
   },
 ]
 
 const Pricing = () => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
-  const [isYearly, setIsYearly] = useState<boolean>(false)
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index)
   }
 
   return (
-    <section className="relative size-full overflow-hidden py-20 md:py-25 lg:py-35">
+    <section className="relative size-full overflow-hidden py-16 md:py-20 lg:py-28">
       <div className="container">
-        <div className="bg-default-100 rounded-2xl p-5 lg:p-25">
-          <div className="mb-12.5 grid gap-7.5 lg:grid-cols-5">
+        <div className="bg-default-100 rounded-2xl p-6 sm:p-10 lg:p-16">
+          <div className="mb-10 grid gap-6 lg:grid-cols-5 lg:gap-8">
             <div className="lg:col-span-3">
-              <h2 className="mb-5 text-4xl md:text-[46px] lg:text-[50px]">
-                Healia <br /> <span className="text-default-400">Membership</span>
+              <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+                <Icon icon="tabler:sparkles" className="text-primary size-4" />
+                Frequently Asked Questions
+              </div>
+              <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                Wood Coating Insights &amp; <span className="text-primary">Trade Queries.</span>
               </h2>
             </div>
 
-            <div className="lg:col-span-2">
-              <div className="space-y-5">
-                <p className="text-default-950">Cut $15,000 in costs down to $399</p>              
-              </div>
+            <div className="lg:col-span-2 flex items-end">
+              <p className="text-default-700 text-base leading-relaxed">
+                Clear technical answers to help furniture makers, painting contractors, and dealers select the right coatings for their project requirements.
+              </p>
             </div>
           </div>
 
-          <div
-            data-w-id="37567534-1e32-6ce1-f5d3-6841881af093"
-            style={{
-              opacity: 1,
-              transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)',
-              transformStyle: 'preserve-3d',
-            }}
-            className="pricing-bottom"
-          >
-            <div className="text-default-950 mb-5">What included</div>
-
-            <div className="space-y-5 md:space-y-7.5">
+          <div className="pricing-bottom">
+            <div className="space-y-4 md:space-y-5">
               {faqData.map((faq, index) => {
                 const isOpen = openFaqIndex === index
                 return (
-                  <div key={index} className={`hs-accordion border-default-300 rounded-lg border px-5 py-4 ${isOpen ? 'active' : ''}`}>
-                    <button onClick={() => toggleFaq(index)} className="hs-accordion-toggle flex w-full items-center justify-between gap-2.5 text-start" type="button">
-                      <h3>{faq.question}</h3>
-                      <Icon icon="tabler:plus" className="hs-accordion-active:rotate-45 size-5 shrink-0 transition-transform duration-500" />
+                  <div key={index} className={`border-default-300 rounded-xl border bg-white px-5 py-4.5 transition-all shadow-xs ${isOpen ? 'ring-1 ring-primary/40' : ''}`}>
+                    <button onClick={() => toggleFaq(index)} className="flex w-full items-center justify-between gap-3 text-start font-semibold text-default-950 text-base sm:text-lg" type="button">
+                      <span>{faq.question}</span>
+                      <Icon icon="tabler:chevron-down" className={`text-primary size-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
 
-                    <div className={`hs-accordion-content w-full overflow-hidden text-start transition-[height] duration-300 ${isOpen ? '' : 'hidden'}`} style={{ display: isOpen ? 'block' : 'none' }}>
-                      <p className="mt-5">{faq.answer}</p>
-                    </div>
+                    {isOpen && (
+                      <div className="mt-3 text-default-600 text-sm sm:text-base leading-relaxed border-t border-default-100 pt-3">
+                        <p>{faq.answer}</p>
+                      </div>
+                    )}
                   </div>
                 )
               })}

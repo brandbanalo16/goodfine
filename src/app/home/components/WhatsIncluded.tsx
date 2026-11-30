@@ -1,6 +1,7 @@
 import icon1 from '@/assets/images/icons/icon-1.svg'
 import icon2 from '@/assets/images/icons/icon-2.svg'
 import featureImage from '@/assets/images/other/feature.jpg'
+import { Icon } from '@iconify/react'
 import Image, { StaticImageData } from 'next/image'
 
 export type HeartMarkerItem = {
@@ -33,9 +34,12 @@ const WhatsIncluded = () => {
     <section className="relative size-full overflow-hidden pb-20 md:pb-25 lg:pb-35">
       <div className="container">
         <div className="mx-auto mb-12.5 max-w-200 text-center">
-          <div className="text-primary mb-2.5 text-sm">(Why Choose Us)</div>
-          <h2 className="text-4xl lg:text-5xl">
-            Quality That Professionals Trust <br /> <span className="text-default-400">Good Fine</span>
+          <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+            <Icon icon="tabler:sparkles" className="text-primary size-4" />
+            Why Choose Us
+          </div>
+          <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            Quality That Professionals Trust <br /> <span className="text-primary">Good Fine.</span>
           </h2>
         </div>
 
@@ -46,16 +50,16 @@ const WhatsIncluded = () => {
             <div className="absolute inset-0 z-1 flex flex-col justify-end bg-[linear-gradient(180deg,transparent,#3c2219)] p-5 lg:p-10">
               <div className="feature-one-content">
                 <div className="feature-one-top mb-6">
-                  <h3 className="text-default-50 mb-2.5 text-[30px]">Metabolic Health</h3>
-                  <div className="text-default-100">We Test Glucose Regulation, Lipid Profile, Hormonal Balance.</div>
+                  <h3 className="text-default-50 mb-2.5 text-[28px] sm:text-[30px] font-bold">Engineered For Endurance</h3>
+                  <div className="text-default-100 text-sm sm:text-base">Advanced German Technology formulation for maximum scratch, moisture, and heat resistance.</div>
                 </div>
 
-                <div className="bg-default-50/10 flex items-center justify-between rounded-md p-5">
-                  <h3 className="text-primary text-5xl">92 mg/dL</h3>
+                <div className="bg-default-50/10 flex items-center justify-between rounded-md p-5 backdrop-blur-sm">
+                  <h3 className="text-primary text-4xl sm:text-5xl font-bold">100%</h3>
 
-                  <div className="space-y-1.5 text-end text-sm">
-                    <div className="text-default-50">Fasting glucose</div>
-                    <div className="text-default-300">down from 104</div>
+                  <div className="space-y-1 text-end text-sm">
+                    <div className="text-default-50 font-semibold">Surface Protection</div>
+                    <div className="text-default-300">Flawless wood clarity</div>
                   </div>
                 </div>
               </div>
@@ -63,18 +67,32 @@ const WhatsIncluded = () => {
           </div>
 
           <div className="bg-default-100 flex min-h-[520px] items-center justify-center rounded-xl p-6 sm:p-10 lg:p-12">
-            <div className="w-full text-center">
-              <h3 className="mb-2.5 text-[30px]">Heart Health</h3>
-              <p className="text-default-600 mx-auto mb-8 max-w-md text-sm leading-relaxed">
-                Goodfine delivers reliable wood finishing solutions designed to enhance the beauty, durability, and performance of wooden surfaces. Our products help achieve smooth finishes and professional results across furniture and interior woodwork applications.
+            <div className="w-full text-center sm:text-left">
+              <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold">
+                <Icon icon="tabler:sparkles" className="text-primary size-4" />
+                Industry Grade Formulation
+              </div>
+              <h3 className="text-default-950 mb-4 text-2xl font-bold sm:text-3xl">Comprehensive Wood Coating Capabilities</h3>
+              <p className="text-default-700 mb-5 text-sm sm:text-base leading-relaxed">
+                Goodfine delivers high-performance wood finishing solutions designed to enhance the natural grain, longevity, and durability of wooden architectural structures and luxury furniture. Our coatings provide a smooth, professional touch across domestic and commercial projects.
               </p>
-              <p className="text-default-600 mx-auto mb-8 max-w-md text-sm leading-relaxed">
-                We focus on consistent product quality, dependable performance, and value-driven pricing to meet the needs of furniture manufacturers, dealers, distributors, and woodworking professionals. Our solutions are designed to support efficient application and lasting
-                finishes.
+              <p className="text-default-700 mb-5 text-sm sm:text-base leading-relaxed">
+                We focus on strict batch-to-batch consistency, precision drying times, and competitive direct-from-manufacturer wholesale pricing to meet the demands of commercial furniture manufacturers, wholesale dealers, stockists, and woodworking contractors across India.
               </p>
-              <p className="text-default-600 mx-auto mb-8 max-w-md text-sm leading-relaxed">
-                Goodfine delivers reliable wood finishing solutions designed to enhance the beauty, durability, and performance of wooden surfaces. Our products help achieve smooth finishes and professional results across furniture and interior woodwork applications.
-              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <span className="bg-white text-default-900 border-default-200 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-xs">
+                  <Icon icon="tabler:check" className="text-primary size-4" /> Scratch Resistant
+                </span>
+                <span className="bg-white text-default-900 border-default-200 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-xs">
+                  <Icon icon="tabler:check" className="text-primary size-4" /> Quick Drying
+                </span>
+                <span className="bg-white text-default-900 border-default-200 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-xs">
+                  <Icon icon="tabler:check" className="text-primary size-4" /> UV &amp; Moisture Sealed
+                </span>
+                <span className="bg-white text-default-900 border-default-200 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-xs">
+                  <Icon icon="tabler:check" className="text-primary size-4" /> German Technology Standard
+                </span>
+              </div>
             </div>
           </div>
         </div>

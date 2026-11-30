@@ -48,11 +48,14 @@ const ProductsLanding = () => {
       <section id="categories" className="mx-auto w-full max-w-[1440px] scroll-mt-28 bg-[#fbf6ef] px-4 py-14 sm:px-6 md:py-20 lg:px-10" aria-labelledby="categories-title">
         <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-primary text-sm font-semibold tracking-[0.14em] uppercase">Explore the range</p>
-            <h2 id="categories-title" className="text-default-950 mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Explore Our Wood Coating Products
+            <div className="bg-primary/12 text-default-950 mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Explore the Range
+            </div>
+            <h2 id="categories-title" className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              Explore Our Wood Coating <span className="text-primary">Products.</span>
             </h2>
-            <p className="text-default-600 mt-3 max-w-2xl leading-relaxed">
+            <p className="text-default-600 mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
               Browse all {productCategories.reduce((total, category) => total + category.productCount, 0)} Good Fine products across {productCategories.length} categories, with dedicated product information and enquiry details.
             </p>
           </div>
@@ -132,9 +135,12 @@ const ProductsLanding = () => {
       <section id="popular-categories" className="border-default-200 mx-auto w-full max-w-[1440px] scroll-mt-28 border-y bg-white px-4 py-10 sm:px-6 md:py-12 lg:px-10" aria-labelledby="popular-categories-title">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="shrink-0">
-            <p className="text-primary text-sm font-semibold tracking-[0.14em] uppercase">Quick links</p>
-            <h2 id="popular-categories-title" className="text-default-950 mt-1 text-2xl font-semibold">
-              Popular Categories
+            <div className="bg-primary/12 text-default-950 mb-2 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-3.5" />
+              Quick Links
+            </div>
+            <h2 id="popular-categories-title" className="text-default-950 text-2xl font-bold tracking-tight">
+              Popular <span className="text-primary">Categories.</span>
             </h2>
           </div>
           <nav aria-label="Popular product categories" className="flex flex-wrap gap-2">

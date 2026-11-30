@@ -39,14 +39,15 @@ const Doctors = () => {
       <div className="container-fluid">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
           <div>
-            <span className="text-primary text-xs font-bold uppercase tracking-widest block mb-2">
-              Industrial Excellence
-            </span>
-            <h2 className="mb-5 text-3xl font-medium sm:text-4xl lg:text-5xl leading-[1.2]">
-              Engineered with <span className="text-default-400">master chemists &amp; finishers</span>
+            <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Industrial Manufacturing Excellence
+            </div>
+            <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl mb-5">
+              Engineered with <span className="text-primary">master chemists &amp; wood finishers.</span>
             </h2>
             <p className="text-default-600 mb-8 text-base leading-relaxed">
-              Every Goodfine wood coating solution is formulated in consultation with seasoned finishing masters, furniture builders, and industrial chemical engineers. We prioritize clarity, grain enhancement, and reliable application times.
+              Every Goodfine wood coating solution is formulated in consultation with seasoned finishing masters, commercial furniture manufacturers, and chemical engineers. We prioritize film clarity, grain depth, weather resistance, and predictable workshop application times.
             </p>
 
             <div className="border-default-200 bg-default-50 rounded-2xl border p-6 sm:p-8">
@@ -66,8 +67,8 @@ const Doctors = () => {
 
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-default-200/80 pt-6">
                 <div>
-                  <h4 className="text-sm font-semibold text-default-950">Need custom shade matching?</h4>
-                  <p className="text-xs text-default-500">We formulate tailored wood stains and industrial coating batches.</p>
+                  <h4 className="text-sm font-semibold text-default-950">Need custom shade matching or bulk formulation?</h4>
+                  <p className="text-xs text-default-500">We formulate tailored wood stains, PU coatings, and industrial batch orders.</p>
                 </div>
                 <Link
                   href="/contact"
@@ -83,7 +84,7 @@ const Doctors = () => {
           </div>
 
           <div className="relative flex min-h-[420px] lg:min-h-[520px] size-full items-center justify-center overflow-hidden rounded-3xl p-8 sm:p-12">
-            <Image src={aboutImage2} alt="Goodfine Workshop Finishing" fill className="object-cover object-center" />
+            <Image src={aboutImage2} alt="Goodfine industrial wood coating laboratory testing and application" fill className="object-cover object-center" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#3c2219]/90 via-[#3c2219]/40 to-transparent"></div>
 
             <div className="relative z-10 mt-auto w-full rounded-2xl bg-white/95 p-6 backdrop-blur-md shadow-lg border border-white/50">

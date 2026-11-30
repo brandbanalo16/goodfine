@@ -344,11 +344,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       <section className="border-y border-[#e8ddd0] bg-white py-14 sm:py-20">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">In-Depth Information</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-default-950 font-serif mt-2">
-              Full Product Description & Engineering
+            <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              In-Depth Information
+            </div>
+            <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              Full Product Description &amp; <span className="text-primary">Engineering.</span>
             </h2>
-            <p className="mt-3 text-default-600 leading-relaxed text-base">
+            <p className="mt-4 text-default-600 leading-relaxed text-base sm:text-lg">
               Comprehensive specifications, grain aesthetics, performance characteristics, and compatibility guidelines.
             </p>
           </div>
@@ -440,11 +443,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       {/* SECTION 4.1 – KEY BENEFITS */}
       <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary">Why Choose This Product</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-default-950 font-serif mt-2">
-            Key Advantages & Benefits
+          <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+            <Icon icon="tabler:sparkles" className="text-primary size-4" />
+            Why Choose This Product
+          </div>
+          <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            Key Advantages &amp; <span className="text-primary">Benefits.</span>
           </h2>
-          <p className="mt-3 text-default-600 text-sm sm:text-base">
+          <p className="mt-4 text-default-600 text-base sm:text-lg">
             Engineered to elevate craftsmanship, ensure durability, and deliver dependable aesthetic appeal.
           </p>
         </div>
@@ -476,11 +482,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">Where It Fits</p>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-default-950 font-serif mt-2">
-                Applications & Uses
+              <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+                <Icon icon="tabler:sparkles" className="text-primary size-4" />
+                Where It Fits
+              </div>
+              <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                Applications &amp; <span className="text-primary">Uses.</span>
               </h2>
-              <p className="mt-3 text-default-600 max-w-xl text-sm sm:text-base">
+              <p className="mt-4 text-default-600 max-w-xl text-base sm:text-lg">
                 Ideal for architectural woodwork, interior fittings, bespoke furniture, and decorative wooden structures.
               </p>
             </div>
@@ -513,11 +522,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       {/* SECTION 4.3 – WHERE TO USE THIS PRODUCT (SURFACES & INDUSTRIES) */}
       <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
         <div className="max-w-3xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary">Target Sectors & Surfaces</p>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-default-950 font-serif mt-2">
-            Where to Use This Product
+          <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+            <Icon icon="tabler:sparkles" className="text-primary size-4" />
+            Target Sectors &amp; Surfaces
+          </div>
+          <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            Where to Use <span className="text-primary">This Product.</span>
           </h2>
-          <p className="mt-3 text-default-600 text-sm sm:text-base">
+          <p className="mt-4 text-default-600 text-base sm:text-lg">
             Identify suitable substrates, project profiles, and production environments for {product.product_name}.
           </p>
         </div>
@@ -597,11 +609,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       <section className="border-t border-[#e8ddd0] bg-white py-14 sm:py-20">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">Application Guide</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-default-950 font-serif mt-2">
-              How to Apply {product.product_name}
+            <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Application Guide
+            </div>
+            <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              How to Apply <span className="text-primary">{product.product_name}.</span>
             </h2>
-            <p className="mt-3 text-default-600 text-sm sm:text-base">
+            <p className="mt-4 text-default-600 text-base sm:text-lg">
               Follow these recommended craftsman steps for flawless adhesion, grain enhancement, and lasting protection.
             </p>
           </div>
@@ -671,11 +686,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">Need Help?</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-default-950 font-serif mt-2">
-              Frequently Asked Questions
+            <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Need Help?
+            </div>
+            <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              Frequently Asked <span className="text-primary">Questions.</span>
             </h2>
-            <p className="mt-3 text-default-600 text-sm sm:text-base leading-relaxed">
+            <p className="mt-4 text-default-600 text-base sm:text-lg leading-relaxed">
               Find clear answers regarding application methods, substrate compatibility, packaging, and commercial wholesale orders.
             </p>
 
@@ -734,13 +752,14 @@ export default function ProductDetailView({ category, product, categoryVisual }:
             {/* Left Info */}
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary uppercase tracking-wider">
+                <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+                  <Icon icon="tabler:sparkles" className="text-primary size-4" />
                   Direct Manufacturer Access
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-default-950 font-serif mt-3">
-                  Request a Quote & Technical Data
+                </div>
+                <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                  Request a Quote &amp; <span className="text-primary">Technical Data.</span>
                 </h2>
-                <p className="mt-3 text-default-600 leading-relaxed text-sm sm:text-base">
+                <p className="mt-4 text-default-600 leading-relaxed text-base sm:text-lg">
                   Connect with our technical and sales team for bulk pricing, sample swatches, dealership queries, or industrial project supply.
                 </p>
               </div>
@@ -889,9 +908,12 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">Explore Category Lineup</p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-default-950 font-serif mt-1">
-              More {category.category_name} Products
+            <div className="bg-primary/12 text-default-950 mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Explore Category Lineup
+            </div>
+            <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+              More {category.category_name} <span className="text-primary">Products.</span>
             </h2>
           </div>
           <Link

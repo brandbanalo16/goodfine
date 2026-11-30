@@ -49,13 +49,14 @@ const Cta = () => {
     <section className="relative size-full overflow-hidden pb-20 md:pb-28">
       <div className="container max-w-5xl">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <div className="text-primary mb-2 text-xs font-bold uppercase tracking-widest">
+          <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+            <Icon icon="tabler:sparkles" className="text-primary size-4" />
             Partner With Goodfine
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-default-950 leading-[1.2]">
-            Ready to enhance your next <span className="text-default-400">woodworking project?</span>
+          <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            Ready to enhance your next <span className="text-primary">woodworking project?</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-default-600">
+          <p className="mt-4 text-base leading-relaxed sm:text-lg text-default-600">
             Whether running high-volume furniture production or crafting bespoke residential interiors, Goodfine delivers finishes you can trust.
           </p>
         </div>

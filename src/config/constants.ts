@@ -1,1 +1,1 @@
-export const DEFAULT_PAGE_TITLE = 'Healia - Medical & Healthcare Tailwind CSS 4 Website Template'
+export const DEFAULT_PAGE_TITLE = 'Goodfine | Wood Coating Manufacturer & Premium Finishes'

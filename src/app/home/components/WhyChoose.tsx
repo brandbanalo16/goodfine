@@ -5,22 +5,22 @@ import { Icon } from '@iconify/react'
 
 const productUsps = [
   {
-    title: 'Made for lasting finishes',
-    description: 'Wood-coating solutions designed to protect surfaces and bring out their natural beauty.',
+    title: 'PU & NC Paint Formulations',
+    description: 'High-performance polyurethane topcoats and fast-curing nitrocellulose sealers for interior woodwork and furniture.',
     icon: 'tabler:shield-check',
   },
   {
-    title: 'A finish for every style',
-    description: 'Choose from 50+ premium finishes across the Good Shine and Krista ranges.',
+    title: 'Wood Stains, Fillers & Thinners',
+    description: 'Engineered retarder thinners, natural timber stains, and grain fillers designed for blush-free, smooth spray application.',
     icon: 'tabler:color-swatch',
   },
 ]
 
 const productSpecifications = [
-  { label: 'Product ranges', value: 'Good Shine and Krista' },
-  { label: 'Finish options', value: '50+ premium finishes' },
-  { label: 'Applications', value: 'Furniture and interior woodwork' },
-  { label: 'Coating focus', value: 'Beauty, durability, and performance' },
+  { label: 'Core Products', value: 'Wood Coatings, PU Paint, NC Paint, Thinners' },
+  { label: 'Surface Preparation', value: 'Wood Stains, Fillers, Sanding Sealers' },
+  { label: 'Packaging Options', value: '500ml, 1 Litre, 4 Litre, 20L Drums' },
+  { label: 'Supply Model', value: 'Direct Manufacturer & Bulk Distributor' },
 ]
 
 const WhyChoose = () => {
@@ -29,9 +29,16 @@ const WhyChoose = () => {
       <div className="mx-auto w-full max-w-[1440px]">
         <div className="bg-default-950 grid overflow-hidden rounded-2xl lg:grid-cols-2">
           <div className="p-6 text-white sm:p-9 lg:p-10 xl:p-12">
-            <span className="text-primary text-sm font-semibold tracking-wide">THE GOOD FINE DIFFERENCE</span>
-            <h2 className="text-default-50 mt-3 text-3xl leading-tight font-semibold sm:text-4xl">A beautiful finish starts with the right coating.</h2>
-            <p className="text-default-300 mt-3 max-w-xl leading-relaxed">Discover dependable wood-finishing solutions, developed to support lasting results across furniture and interior woodwork.</p>
+            <div className="bg-primary/20 text-white mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-sm">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Direct Paint Manufacturer
+            </div>
+            <h2 className="text-default-50 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+              Engineered Wood Paints &amp; Coatings for <span className="text-primary">Commercial Finishes.</span>
+            </h2>
+            <p className="text-default-300 mt-3 max-w-xl text-base leading-relaxed">
+              Partner with a reliable wood paint supplier providing high-grade Wood Coatings, PU Paint, NC Paints, Wood Stains, and Thinners tailored for production efficiency and durable beauty.
+            </p>
 
             <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
               {productUsps.map((usp) => (
@@ -156,7 +163,7 @@ const WhyChoose = () => {
                   <option value="" disabled>
                     Select a product
                   </option>
-                  {['PU Coatings', 'NC Paints', 'Wood Stains', 'Wood Fillers', 'Thinners', 'Multiple Products'].map((option) => (
+                  {['Wood Coatings', 'PU Paint', 'NC Paint', 'Wood Stains', 'Wood Fillers', 'Packing Thinners', 'Complete Paint System'].map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
@@ -178,13 +185,13 @@ const WhyChoose = () => {
               </div>
 
               <p className="text-default-600 text-xs leading-relaxed sm:col-span-2">
-                By proceeding, I authorize Asian Paints Limited and its authorized contractors/partners to contact me via WhatsApp, phone calls, SMS and e-mail and I agree to the{' '}
-                <a href="https://www.asianpaints.com/footer-links/terms-and-conditions.html" target="_blank" rel="noreferrer" className="text-default-950 underline underline-offset-2">
-                  Terms &amp; Conditions
+                By submitting this form, you authorize Goodfine and our technical advisory team to contact you regarding product inquiries, technical specifications, and wholesale pricing. View our{' '}
+                <a href="/privacy-policy" className="text-default-950 underline underline-offset-2">
+                  Privacy Policy
                 </a>{' '}
                 and{' '}
-                <a href="https://www.asianpaints.com/footer-links/terms-and-conditions/privacy-policy.html" target="_blank" rel="noreferrer" className="text-default-950 underline underline-offset-2">
-                  Privacy Policy
+                <a href="/terms-conditions" className="text-default-950 underline underline-offset-2">
+                  Terms &amp; Conditions
                 </a>
                 .
               </p>

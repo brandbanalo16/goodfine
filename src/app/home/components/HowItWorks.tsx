@@ -3,31 +3,31 @@ import { Icon } from '@iconify/react'
 const processSteps = [
   {
     number: '01',
-    icon: 'tabler:home-search',
+    icon: 'tabler:clipboard-list',
     accentIcon: 'tabler:search',
-    title: 'Sign up for a free site visit',
-    description: 'Tell us about your space and book a convenient visit with our painting team.',
+    title: 'Requirement & Substrate Review',
+    description: 'Share your wood species, grain character, production volume, or interior specification with our technical team.',
   },
   {
     number: '02',
     icon: 'tabler:color-swatch',
     accentIcon: 'tabler:palette',
-    title: 'Free colour consultation',
-    description: 'Explore colour options and get expert advice to find the right finish for your home.',
+    title: 'Finish & Sheen Selection',
+    description: 'Select from 50+ finishes across PU gloss, satin, dead matte, clear sealers, and custom stain shades.',
   },
   {
     number: '03',
-    icon: 'tabler:file-check',
+    icon: 'tabler:flask',
     accentIcon: 'tabler:check',
-    title: 'Quotation approval',
-    description: 'Review a clear project quotation, then approve it when you are ready to begin.',
+    title: 'Sample Testing & Approval',
+    description: 'Evaluate physical trial samples on your actual wood substrates for adhesion, clarity, and drying speed.',
   },
   {
     number: '04',
-    icon: 'tabler:paint',
-    accentIcon: 'tabler:sofa',
-    title: 'Painting work starts',
-    description: 'Our professionals prepare your space and bring your chosen colours to life.',
+    icon: 'tabler:truck-delivery',
+    accentIcon: 'tabler:package',
+    title: 'Direct Dispatch & Tech Support',
+    description: 'Reliable pan-India dispatch in commercial pack sizes (500ml to 20L) with ongoing application guidance.',
   },
 ]
 
@@ -36,11 +36,16 @@ const HowItWorks = () => {
     <section className="relative w-full overflow-hidden py-14 md:py-18 lg:py-22" aria-labelledby="process-title">
       <div className="container">
         <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-          <div className="text-primary mb-2.5 text-sm font-medium tracking-wide">(Our Process)</div>
-          <h2 id="process-title" className="text-default-950 text-3xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
-            Steps of Our <span className="text-default-400">Painting Service</span>
+          <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+            <Icon icon="tabler:sparkles" className="text-primary size-4" />
+            Our Workflow
+          </div>
+          <h2 id="process-title" className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            From Selection to <span className="text-primary">Flawless Finish.</span>
           </h2>
-          <p className="text-default-700 mx-auto mt-4 max-w-2xl leading-relaxed">From the first visit to the final coat, our team makes it simple to transform your space.</p>
+          <p className="text-default-700 mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
+            A transparent four-step process engineered for furniture manufacturers, architects, and paint dealers.
+          </p>
         </header>
 
         <div className="relative">

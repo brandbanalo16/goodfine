@@ -1,4 +1,5 @@
 import iconDark from '@/assets/images/other/icon-dark.svg'
+import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -8,8 +9,12 @@ const Cta = () => {
       <div className="container">
         <div className="mb-20 grid gap-7.5 lg:grid-cols-5">
           <div className="lg:col-span-3">
-            <h2 className="text-4xl font-medium md:text-[46px] lg:text-[50px]">
-              Take control of your health today and <span className="text-default-400">start building a better tomorrow</span>
+            <div className="bg-primary/12 text-default-950 mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Get Started
+            </div>
+            <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              Elevate your wooden surfaces today and <span className="text-primary">bring timeless craft to life.</span>
             </h2>
           </div>
 

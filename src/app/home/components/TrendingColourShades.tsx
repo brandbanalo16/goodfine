@@ -4,6 +4,7 @@ import kitchenPatio from '@/assets/images/collections/color-3.webp'
 import kitchenLounge from '@/assets/images/collections/color-4.webp'
 import kitchenDining from '@/assets/images/collections/color-5.webp'
 import woodFinish from '@/assets/images/collections/color-6.webp'
+import { Icon } from '@iconify/react'
 import Image, { StaticImageData } from 'next/image'
 
 type ShadeImage = {
@@ -58,12 +59,15 @@ const TrendingColourShades = () => {
       <div className="w-full px-3 sm:px-5 lg:px-8 xl:px-10">
         <header className="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="bg-default-100 text-default-800 inline-flex rounded-full px-3 py-1 text-xs font-medium">Our Inspiration</span>
-            <h2 id="trending-colour-shades-title" className="text-default-950 mt-3 text-4xl leading-none font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-              Trending Colour Shades
+            <div className="bg-primary/12 text-default-950 mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
+              <Icon icon="tabler:sparkles" className="text-primary size-4" />
+              Our Inspiration
+            </div>
+            <h2 id="trending-colour-shades-title" className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              Trending Colour <span className="text-primary">Shades.</span>
             </h2>
           </div>
-          <p className="text-default-700 max-w-sm text-sm leading-relaxed md:pb-1 md:text-right">Find the perfect colour shades for your walls and discover finishes that bring every room to life.</p>
+          <p className="text-default-700 max-w-sm text-sm sm:text-base leading-relaxed md:pb-1 md:text-right">Find the perfect colour shades for your walls and discover finishes that bring every room to life.</p>
         </header>
 
         <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:aspect-[3/2] lg:grid-cols-12 lg:grid-rows-2 lg:gap-3">
