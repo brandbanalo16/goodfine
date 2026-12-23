@@ -57,20 +57,20 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-default-950 text-default-100 relative w-full overflow-hidden border-t border-default-700/60 selection:bg-primary selection:text-default-950">
+    <footer className="relative w-full overflow-hidden border-t border-[#dfd2c8] bg-white text-[#3c2219] selection:bg-primary selection:text-[#3c2219]">
       {/* Prominent Call to Action Banner */}
-      <div className="border-b border-default-700/60 bg-black/15 py-12 md:py-16">
+      <div className="border-b border-[#dfd2c8] bg-[#faf7f3] py-12 md:py-16">
         <div className="container">
           <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
             <div className="max-w-2xl text-center md:text-left">
-              <span className="bg-primary/15 text-primary mb-3.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase">
+              <span className="mb-3.5 inline-flex items-center gap-2 rounded-full bg-[#f4ece4] text-[#3c2219] px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase">
                 <span className="bg-primary size-2 rounded-full"></span>
                 Craftsmanship &amp; Architectural Coatings
               </span>
-              <h2 className="text-default-50 text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl">
+              <h2 className="text-3xl font-medium tracking-tight text-[#3c2219] sm:text-4xl lg:text-5xl">
                 Let&apos;s create a better wood finish.
               </h2>
-              <p className="text-default-300 mt-3 text-base leading-relaxed sm:text-lg">
+              <p className="mt-3 text-base leading-relaxed text-[#6f564b] sm:text-lg">
                 Connect with our coatings team for specialized formulations, sample trials, and bulk manufacturer supply.
               </p>
             </div>
@@ -78,7 +78,7 @@ const Footer = () => {
             <div className="flex flex-wrap items-center justify-center gap-4 shrink-0">
               <Link
                 href="/contact"
-                className="group bg-primary text-default-950 hover:bg-default-50 inline-flex items-center justify-center gap-2.5 rounded-full px-7.5 py-4 text-base font-semibold shadow-md transition-all duration-300"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#3c2219] px-7.5 py-4 text-base font-semibold text-white shadow-md transition-all duration-300 hover:bg-[#5a392b]"
               >
                 <span>Request a Quote</span>
                 <span className="flex size-5 items-center justify-center transition-all duration-700 group-hover:rotate-180">
@@ -88,7 +88,7 @@ const Footer = () => {
 
               <Link
                 href="/products"
-                className="border-default-700 text-default-100 hover:border-primary hover:text-primary hover:bg-default-800/50 inline-flex items-center justify-center rounded-full border px-7 py-4 text-base font-medium transition-all duration-300"
+                className="inline-flex items-center justify-center rounded-full border border-[#3c2219] px-7 py-4 text-base font-medium text-[#3c2219] transition-all duration-300 hover:bg-[#3c2219] hover:text-white"
               >
                 Explore Products
               </Link>
@@ -103,21 +103,21 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-4 flex flex-col justify-between space-y-6">
             <div>
-              <Link href="/home" aria-label="Goodfine Home" className="inline-flex rounded-xl bg-white p-3 shadow-md transition-transform duration-300 hover:scale-[1.02]">
-                <Image src={logoLight} alt="Goodfine Wood Coatings" className="h-10 w-auto object-contain" priority />
+              <Link href="/home" aria-label="Goodfine Home" className="inline-flex rounded-xl bg-white p-2 transition-transform duration-300 hover:scale-[1.02]">
+                <Image src={logoLight} alt="Goodfine Wood Coatings" className="h-16 w-auto object-contain sm:h-20" priority />
               </Link>
 
-              <p className="text-default-300 mt-6 text-sm leading-relaxed sm:text-base">
+              <p className="mt-6 text-sm leading-relaxed text-[#6f564b] sm:text-base">
                 Goodfine is a trusted manufacturer of industrial-grade wood coatings, stains, thinners, and decorative surface solutions. Built for furniture makers, contractors, and interior craftsmen across India.
               </p>
 
-              <div className="text-default-400 mt-6 space-y-2 text-xs sm:text-sm">
+              <div className="mt-6 space-y-2 text-xs text-[#6f564b] sm:text-sm">
                 <div className="flex items-center gap-2.5">
-                  <Icon icon="tabler:shield-check" className="text-primary size-4.5 shrink-0" />
+                  <Icon icon="tabler:shield-check" className="size-4.5 shrink-0 text-[#3c2219]" />
                   <span>Lab-Tested Formulations &amp; Batch Consistency</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Icon icon="tabler:truck" className="text-primary size-4.5 shrink-0" />
+                  <Icon icon="tabler:truck" className="size-4.5 shrink-0 text-[#3c2219]" />
                   <span>Pan-India Distribution &amp; Technical Support</span>
                 </div>
               </div>
@@ -125,7 +125,7 @@ const Footer = () => {
 
             {/* Social Icons */}
             <div className="pt-2">
-              <span className="text-default-400 mb-3 block text-xs font-semibold tracking-wider uppercase">Follow &amp; Contact</span>
+              <span className="mb-3 block text-xs font-semibold tracking-wider text-[#6f564b] uppercase">Follow &amp; Contact</span>
               <div className="flex flex-wrap items-center gap-3">
                 {socialLinks.map((social) => (
                   <a
@@ -134,7 +134,7 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="border-default-700 text-primary hover:bg-default-700 flex size-11 items-center justify-center rounded-lg border bg-transparent transition-all duration-300 hover:-translate-y-1 hover:border-primary"
+                    className="flex size-11 items-center justify-center rounded-lg border border-[#d6c5ba] bg-[#faf7f3] text-[#3c2219] transition-all duration-300 hover:-translate-y-1 hover:border-[#3c2219]"
                   >
                     <Icon icon={social.icon} className="size-5" />
                   </a>
@@ -145,11 +145,11 @@ const Footer = () => {
 
           {/* Company Column */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-default-50 text-sm font-semibold tracking-wider uppercase">Company</h3>
+            <h3 className="text-sm font-semibold tracking-wider text-[#3c2219] uppercase">Company</h3>
             <ul className="space-y-3 text-sm">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-default-300 hover:text-primary inline-block transition-colors duration-200">
+                  <Link href={link.href} className="inline-block text-[#6f564b] transition-colors duration-200 hover:text-[#3c2219]">
                     {link.label}
                   </Link>
                 </li>
@@ -159,11 +159,11 @@ const Footer = () => {
 
           {/* Products Column */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-default-50 text-sm font-semibold tracking-wider uppercase">Products</h3>
+            <h3 className="text-sm font-semibold tracking-wider text-[#3c2219] uppercase">Products</h3>
             <ul className="space-y-3 text-sm">
               {productLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-default-300 hover:text-primary inline-block transition-colors duration-200">
+                  <Link href={link.href} className="inline-block text-[#6f564b] transition-colors duration-200 hover:text-[#3c2219]">
                     {link.label}
                   </Link>
                 </li>
@@ -174,11 +174,11 @@ const Footer = () => {
           {/* Support & Newsletter Column */}
           <div className="lg:col-span-3 space-y-6">
             <div className="space-y-4">
-              <h3 className="text-default-50 text-sm font-semibold tracking-wider uppercase">Support</h3>
+              <h3 className="text-sm font-semibold tracking-wider text-[#3c2219] uppercase">Support</h3>
               <ul className="space-y-3 text-sm">
                 {supportLinks.slice(0, 4).map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-default-300 hover:text-primary inline-block transition-colors duration-200">
+                    <Link href={link.href} className="inline-block text-[#6f564b] transition-colors duration-200 hover:text-[#3c2219]">
                       {link.label}
                     </Link>
                   </li>
@@ -188,14 +188,14 @@ const Footer = () => {
 
             {/* Newsletter Subscription */}
             <div className="pt-2">
-              <h4 className="text-default-50 text-xs font-semibold tracking-wider uppercase">Join Our Trade Updates</h4>
-              <p className="text-default-400 mt-1.5 text-xs leading-relaxed">
+              <h4 className="text-xs font-semibold tracking-wider text-[#3c2219] uppercase">Join Our Trade Updates</h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#6f564b]">
                 Receive new shade launches, technical specifications, and wood finishing guides.
               </p>
 
               {subscribed ? (
-                <div className="border-primary/50 bg-primary/10 mt-3 flex items-center gap-2 rounded-lg border p-3 text-xs text-white">
-                  <Icon icon="tabler:circle-check" className="text-primary size-4 shrink-0" />
+                <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#d6c5ba] bg-[#faf7f3] p-3 text-xs text-[#3c2219]">
+                  <Icon icon="tabler:circle-check" className="size-4 shrink-0 text-[#3c2219]" />
                   <span>Thank you for subscribing to Goodfine updates.</span>
                 </div>
               ) : (
@@ -206,11 +206,11 @@ const Footer = () => {
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="bg-default-700 border-default-700 text-default-50 placeholder:text-default-400 focus:border-primary flex h-11 w-full items-center rounded-s-lg border px-3.5 py-2 text-xs transition-colors"
+                    className="flex h-11 w-full items-center rounded-s-lg border border-[#d6c5ba] bg-[#faf7f3] px-3.5 py-2 text-xs text-[#3c2219] placeholder:text-[#967d71] transition-colors focus:border-[#3c2219]"
                   />
                   <button
                     type="submit"
-                    className="bg-primary text-default-950 hover:bg-default-50 inline-flex items-center justify-center rounded-e-lg px-4 py-2 text-xs font-semibold transition-all duration-300 shrink-0"
+                    className="inline-flex shrink-0 items-center justify-center rounded-e-lg bg-[#3c2219] px-4 py-2 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#5a392b]"
                   >
                     Subscribe
                   </button>
@@ -221,24 +221,24 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar: Copyright & Legal */}
-        <div className="border-default-700/60 text-default-400 mt-14 flex flex-col items-center justify-between gap-4 border-t pt-8 text-xs sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#dfd2c8] pt-8 text-xs text-[#6f564b] sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-2 text-center sm:text-left">
             <span>© {new Date().getFullYear()} Goodfine. All rights reserved.</span>
             <span className="hidden sm:inline">•</span>
-            <span>Managed with Excellence by <Link href="https://www.brandbanalo.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Brandbanalo</Link></span>
+            <span>Managed with Excellence by <Link href="https://www.brandbanalo.com" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#3c2219]">Brandbanalo</Link></span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-primary transition-colors">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#3c2219]">
               Privacy Policy
             </Link>
-            <Link href="/terms-conditions" className="hover:text-primary transition-colors">
+            <Link href="/terms-conditions" className="transition-colors hover:text-[#3c2219]">
               Terms &amp; Conditions
             </Link>
-            <Link href="/faqs" className="hover:text-primary transition-colors">
+            <Link href="/faqs" className="transition-colors hover:text-[#3c2219]">
               FAQs
             </Link>
-            <Link href="/contact" className="hover:text-primary transition-colors">
+            <Link href="/contact" className="transition-colors hover:text-[#3c2219]">
               Support
             </Link>
           </div>

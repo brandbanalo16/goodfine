@@ -47,7 +47,7 @@ const Page = () => {
     foundingDate: '2010',
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+91-9812000000',
+      telephone: '+91-8860880940',
       contactType: 'sales',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi'],
