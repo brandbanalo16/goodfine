@@ -4,6 +4,12 @@ import { ProductCategory } from '@/app/products/product-categories'
 import { CatalogCategory, CatalogProduct } from '@/app/products/product-data'
 import { getProductGallery } from '@/app/products/product-gallery'
 import pageBanner from '@/assets/images/bg/page-banner.png'
+import woodVisual1 from '@/assets/images/collections/color-1.webp'
+import woodVisual2 from '@/assets/images/collections/color-2.webp'
+import woodVisual3 from '@/assets/images/collections/color-3.webp'
+import woodVisual4 from '@/assets/images/collections/color-4.webp'
+import woodVisual5 from '@/assets/images/collections/color-5.webp'
+import woodVisual6 from '@/assets/images/collections/color-6.webp'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -905,61 +911,48 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       </section>
 
       {/* SECTION 7: RELATED PRODUCTS IN CATEGORY */}
-      <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-          <div>
-            <div className="bg-primary/12 text-default-950 mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold">
-              <Icon icon="tabler:sparkles" className="text-primary size-4" />
-              Explore Category Lineup
-            </div>
-            <h2 className="text-default-950 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-              More {category.category_name} <span className="text-primary">Products.</span>
-            </h2>
-          </div>
-          <Link
-            href="/products#categories"
-            className="text-xs font-bold uppercase tracking-wider text-primary hover:underline flex items-center gap-1.5"
-          >
-            All Product Categories
-            <Icon icon="tabler:arrow-right" className="size-4" />
-          </Link>
+      <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-label={`More ${category.category_name} products`}>
+        <div className="mb-6 grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_300px]">
+          <h2 className="max-w-[900px] text-3xl leading-[1.12] font-light tracking-tight text-[#0d2440] sm:text-4xl lg:text-[48px]">
+            Know Your Wood -<br />
+            Indian Woods Deep Dive
+          </h2>
+          <p className="text-xs leading-[1.55] text-[#0d2440] sm:text-sm md:pb-2">
+            Not all woods are same. Know your wood to create right furniture and finish it truly deserves.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categoryVariants.map((item) => {
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categoryVariants.map((item, index) => {
             const isCurrent = item.slug === product.slug
+            const visualImages = [woodVisual1, woodVisual2, woodVisual3, woodVisual4, woodVisual5, woodVisual6]
+            const visualImage = visualImages[index % visualImages.length]
+
             return (
               <Link
                 key={item.slug}
                 href={`/products/category/${category.slug}/${item.slug}`}
-                className={`group flex flex-col justify-between rounded-2xl border p-5 transition-all ${isCurrent
-                  ? 'border-primary bg-white ring-2 ring-primary/20 shadow-md'
-                  : 'border-[#e2d5c5] bg-white hover:-translate-y-1 hover:border-default-400 hover:shadow-lg'
-                  }`}
+                className="group relative block aspect-[1.22/1] overflow-hidden rounded-md"
               >
-                <div>
-                  <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#f5ede2] mb-4">
-                    <Image
-                      src={categoryVisual.image}
-                      alt={item.product_name}
-                      fill
-                      sizes="(min-width: 1024px) 25vw, 50vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    {isCurrent && (
-                      <span className="absolute top-2 right-2 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-default-950">
-                        Current View
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-semibold text-default-950 text-base">{item.product_name}</h3>
-                  <p className="mt-1 text-xs text-default-600 line-clamp-2">{item.what_it_is}</p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-[#f0e4d4] flex items-center justify-between text-xs font-semibold text-primary">
-                  <span>View Product Details</span>
-                  <Icon icon="tabler:arrow-up-right" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
+                <Image
+                  src={visualImage}
+                  alt={item.product_name}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/70" />
+                <span className="absolute top-0 left-0 max-w-[85%] px-4 pt-3 text-2xl leading-tight font-bold text-white drop-shadow-[0_2px_3px_rgba(0,0,0,.45)] sm:px-5 sm:pt-4 sm:text-3xl lg:text-[36px]">
+                  {item.product_name.replace(' Wood Stain', '').replace(' Wood', '')}
+                </span>
+                {isCurrent && (
+                  <span className="absolute top-3 right-3 rounded-full bg-primary px-2.5 py-1 text-[9px] font-bold text-[#4a2a20] shadow-sm">
+                    Current View
+                  </span>
+                )}
+                <span className="absolute right-3 bottom-3 left-3 text-center text-[11px] font-semibold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,.7)] sm:text-xs">
+                  {item.what_it_is}
+                </span>
               </Link>
             )
           })}
