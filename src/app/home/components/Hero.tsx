@@ -20,7 +20,7 @@ type BannerSlide = {
 const bannerSlides: BannerSlide[] = [
   {
     image: banner1,
-    alt: 'Wood paint manufacturer supplying premium PU and NC finishes',
+    alt: 'Wood paint manufacturers supplying premium PU and NC finishes',
     eyebrow: 'GoodFine | Advanced German Technology.',
     title: 'Wood Paint Manufacturer &',
     highlight: 'Bulk Coating Supplier',
@@ -28,7 +28,7 @@ const bannerSlides: BannerSlide[] = [
   },
   {
     image: banner2,
-    alt: 'High performance PU paint and wood coating finish',
+    alt: 'High performances PU paint and wood coating finish',
     eyebrow: 'GoodFine | Advanced German Technology.',
     title: 'PU & NC Wood Coatings',
     highlight: 'Engineered for Performance',

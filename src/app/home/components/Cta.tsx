@@ -19,15 +19,15 @@ const Cta = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="mb-12.5">Join Healia and unlock a personalized health journey designed to help you live longer, healthier, and more confidently every day.</p>
+            <p className="mb-12.5">Partner with Goodfine for reliable wood coatings, bulk supply, technical guidance, and consistent finishing quality.</p>
 
             <div className="flex gap-7.5">
               <Link href="/about" className="border-default-950 text-default-950 hover:border-primary hover:text-primary inline-flex items-center justify-center gap-2.5 rounded-md border bg-transparent px-7.5 py-5 text-lg transition-all">
-                Join Healia Now
+                Request a quote
               </Link>
 
               <Link href="/about" className="bg-primary text-default-950 group inline-flex items-center justify-center gap-2.5 rounded-md px-7.5 py-5 text-lg transition-all">
-                About Healia
+                About Goodfine
                 <span className="flex size-5 items-center justify-center transition-all duration-700 group-hover:rotate-180">
                   <Image src={iconDark} alt="Icon" />
                 </span>

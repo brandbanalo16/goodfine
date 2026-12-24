@@ -1,4 +1,4 @@
-import aboutImage2 from '@/assets/images/other/about-image-02.png'
+import aboutImage2 from '@/assets/images/extra/inspired_interior_pix.webp'
 import iconDark from '@/assets/images/other/icon-dark.svg'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
@@ -84,7 +84,7 @@ const Doctors = () => {
           </div>
 
           <div className="relative flex min-h-[420px] lg:min-h-[520px] size-full items-center justify-center overflow-hidden rounded-3xl p-8 sm:p-12">
-            <Image src={aboutImage2} alt="Goodfine industrial wood coating laboratory testing and application" fill className="object-cover object-center" />
+            <Image src={aboutImage2} alt="Goodfine premium wood interior finish" fill className="object-contain object-center p-2" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#3c2219]/90 via-[#3c2219]/40 to-transparent"></div>
 
             <div className="relative z-10 mt-auto w-full rounded-2xl bg-white/95 p-6 backdrop-blur-md shadow-lg border border-white/50">

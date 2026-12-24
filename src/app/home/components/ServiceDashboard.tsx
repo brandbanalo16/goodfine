@@ -13,9 +13,9 @@ export type ServiceTabType = {
 }
 
 const serviceTabsData: ServiceTabType[] = [
-  { id: 'data-dashboard', label: 'Data Dashboard', image: dashboard1 },
-  { id: 'total-labs', label: '125+ Labs', image: dashboard2 },
-  { id: 'biological-age', label: 'Biological Age', image: dashboard3 },
+  { id: 'product-range', label: 'Product Range', image: dashboard1 },
+  { id: 'application-support', label: 'Application Support', image: dashboard2 },
+  { id: 'bulk-supply', label: 'Bulk Supply', image: dashboard3 },
 ]
 
 const ServiceDashboard = () => {
@@ -26,7 +26,7 @@ const ServiceDashboard = () => {
       <div className="container">
         <div className="mb-16 text-center">
           <h2 className="text-default-50 mx-auto max-w-150 text-4xl md:text-[46px] lg:text-[50px]">
-            A smarter path to health <span className="text-default-400">with medical guidance</span>
+            Complete wood finishing support <span className="text-default-400">from product selection to supply</span>
           </h2>
         </div>
 

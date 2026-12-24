@@ -58,7 +58,7 @@ const galleryData: GalleryType[] = [
     author: 'John D',
     role: 'Small business owner',
     avatar: author5,
-    quote: "I've tried different wellness apps before, but none gave me insights as personalized as Healia.",
+    quote: 'Goodfine helped us choose the right coating system and the finish remained consistent across our furniture batches.',
   },
   {
     type: 'video',
@@ -71,7 +71,7 @@ const galleryData: GalleryType[] = [
     author: 'John D',
     role: 'Small business owner',
     avatar: author1,
-    quote: "I've tried different wellness apps before, but none gave me insights as personalized as Healia.",
+    quote: 'The technical support made shade and application selection much easier for our workshop.',
   },
   {
     type: 'video',
@@ -84,7 +84,7 @@ const galleryData: GalleryType[] = [
     author: 'Omar F',
     location: 'Cairo, Egypt',
     title: 'My sleep improved drastically',
-    quote: "My sleep improved drastically after using Healia's personalized health insights. I discovered underlying issues affecting my rest and followed simple recommendations tailored to my needs.",
+    quote: 'Our dealer order was handled clearly, with practical guidance on pack sizes and compatible products.',
   },
   {
     type: 'image_overlay',
@@ -92,7 +92,7 @@ const galleryData: GalleryType[] = [
     author: 'Haruto S.',
     location: 'Tokyo, Japan',
     title: 'No more brain fog',
-    quote: "I've tried different wellness apps before, but none gave me insights as personalized as Healia.",
+    quote: 'We received consistent product quality and useful bulk supply support.',
   },
   {
     type: 'video',
@@ -105,7 +105,7 @@ const galleryData: GalleryType[] = [
     author: 'Emily R.',
     role: 'Los Angeles, USA',
     avatar: author2,
-    quote: 'As a busy professional, Healia makes health checkups easy and convenient',
+    quote: 'Goodfine provides responsive technical support and reliable availability for our regular requirements.',
   },
   {
     type: 'video',
@@ -118,7 +118,7 @@ const galleryData: GalleryType[] = [
     author: 'John D',
     role: 'Small business owner',
     avatar: avatar4,
-    quote: "I've tried different wellness apps before, but none gave me insights as personalized as Healia.",
+    quote: 'The shade options and finish quality exceeded our workshop requirements.',
   },
 ]
 

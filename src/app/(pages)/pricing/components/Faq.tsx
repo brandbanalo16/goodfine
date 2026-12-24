@@ -11,23 +11,23 @@ export type FaqType = {
 
 const faqData: FaqType[] = [
   {
-    question: 'What makes Healia different from traditional lab testing?',
-    answer: 'Healia offers a smarter, data-driven approach to lab testing - combining results, insights, and personalized guidance in one seamless platform for better health decisions.',
+    question: 'How is Goodfine trade pricing calculated?',
+    answer: 'Pricing depends on product, pack size, quantity, location, and current availability. Submit a quote request for confirmation.',
     active: true,
   },
   {
-    question: 'Do I need a doctor’s referral to get started?',
-    answer: 'No referral needed! You can book your test directly with Healia. We handle everything from lab scheduling to delivering your results in a simple, easy-to-understand format.',
+    question: 'Do you support retailers and dealers?',
+    answer: 'Yes. Goodfine supports paint retailers, furniture manufacturers, contractors, dealers, distributors, and bulk buyers.',
     active: false,
   },
   {
-    question: 'How often should I get tested?',
-    answer: 'Testing frequency depends on your age, health status, and risk factors. Regular check-ups help detect issues early and keep you proactive about your health.',
+    question: 'Can I request technical documentation?',
+    answer: 'Yes. Share the product name and required document through the contact form or WhatsApp.',
     active: false,
   },
   {
-    question: 'How long does it take to receive my results?',
-    answer: 'Results are typically available within a few days, so you can quickly review and take action on your health insights.',
+    question: 'How quickly will I receive a quote?',
+    answer: 'Quotes are usually reviewed during business hours. Response time depends on order quantity and documentation requirements.',
     active: false,
   },
 ]

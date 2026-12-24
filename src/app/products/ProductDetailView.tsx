@@ -3,6 +3,7 @@
 import { ProductCategory } from '@/app/products/product-categories'
 import { CatalogCategory, CatalogProduct } from '@/app/products/product-data'
 import { getProductGallery } from '@/app/products/product-gallery'
+import WhyChoose from '@/app/home/components/WhyChoose'
 import pageBanner from '@/assets/images/bg/page-banner.png'
 import woodVisual1 from '@/assets/images/collections/color-1.webp'
 import woodVisual2 from '@/assets/images/collections/color-2.webp'
@@ -24,6 +25,8 @@ type ProductDetailViewProps = {
 export default function ProductDetailView({ category, product, categoryVisual }: ProductDetailViewProps) {
   const [selectedVariant, setSelectedVariant] = useState(product.slug)
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [formSubmitting, setFormSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
   const [activeFaq, setActiveFaq] = useState<number | null>(0)
 
   // Inquiry form states
@@ -99,8 +102,10 @@ export default function ProductDetailView({ category, product, categoryVisual }:
   const availablePackSizes = ['500 ml', '1 Litre', '20 Litre Drum']
 
   // Handle inquiry submit
-  const handleInquirySubmit = (e: FormEvent) => {
+  const handleInquirySubmit = async (e: FormEvent) => {
     e.preventDefault()
+    setFormSubmitting(true)
+    setFormError('')
     const summary = [
       `Enquiry for: ${product.product_name} (${category.category_name})`,
       `Selected Shade/Variant: ${selectedVariant}`,
@@ -111,9 +116,33 @@ export default function ProductDetailView({ category, product, categoryVisual }:
       `Message: ${message || 'Please provide quotation and technical details.'}`,
     ].join('\n')
 
-    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(summary)}`
-    window.open(whatsappUrl, '_blank')
-    setFormSubmitted(true)
+    try {
+      const response = await fetch('/api/mail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'product',
+          data: {
+            name: clientName,
+            company: companyName || 'Not specified',
+            phone,
+            email,
+            productName: `${product.product_name} (${category.category_name})`,
+            selectedVariant,
+            message: message || 'Please provide quotation and technical details.',
+          },
+        }),
+      })
+      if (!response.ok) throw new Error('Unable to send your enquiry.')
+
+      const whatsappUrl = `https://wa.me/918860880940?text=${encodeURIComponent(summary)}`
+      window.open(whatsappUrl, '_blank')
+      setFormSubmitted(true)
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : 'Unable to send your enquiry.')
+    } finally {
+      setFormSubmitting(false)
+    }
   }
 
   const scrollToInquiry = () => {
@@ -445,6 +474,8 @@ export default function ProductDetailView({ category, product, categoryVisual }:
           </div>
         </div>
       </section>
+
+      <WhyChoose />
 
       {/* SECTION 4.1 – KEY BENEFITS */}
       <section className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
@@ -894,11 +925,13 @@ export default function ProductDetailView({ category, product, categoryVisual }:
 
                   <button
                     type="submit"
+                    disabled={formSubmitting}
                     className="w-full flex items-center justify-center gap-3 rounded-xl bg-primary py-4 text-sm font-bold uppercase tracking-wider text-default-950 shadow-md transition-all hover:bg-default-950 hover:text-white"
                   >
                     <Icon icon="tabler:brand-whatsapp" className="size-5 text-emerald-600" />
-                    Submit Product Enquiry
+                    {formSubmitting ? 'Sending...' : 'Submit Product Enquiry'}
                   </button>
+                  {formError && <p className="text-center text-sm text-red-600">{formError}</p>}
 
                   <p className="text-center text-[11px] text-default-500 pt-2">
                     We respect your privacy. No spam. Direct communication with Goodfine technical representatives.

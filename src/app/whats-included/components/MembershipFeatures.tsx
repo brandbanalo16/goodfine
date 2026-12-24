@@ -16,20 +16,20 @@ export type MembershipCardType = {
 const membershipCardData: MembershipCardType[] = [
   {
     icon: icon39,
-    title: 'Core health panels',
-    description: 'Foundational tests are included for everyone, providing a full-body health baseline.',
+    title: 'Core coating systems',
+    description: 'Explore reliable wood coatings, stains, sealers, and compatible topcoat options.',
     styleType: 'white',
   },
   {
     icon: icon40,
-    title: 'Advanced specialty panels',
-    description: 'Deeper insights into systems that often go unnoticed but greatly impact well-being.',
+    title: 'Specialty finishes',
+    description: 'Find PU, NC, wood filler, hardener, thinner, and premium finish solutions.',
     styleType: 'border',
   },
   {
     icon: icon41,
-    title: 'Personalized Add-On tests',
-    description: "Targeted testing based on your goals, symptoms, or doctor's recommendation.",
+    title: 'Project-specific support',
+    description: 'Discuss shade, quantity, substrate, application method, and delivery requirements.',
     styleType: 'gray',
   },
 ]
@@ -40,9 +40,9 @@ const MembershipFeatures = () => {
       <div className="container-fluid relative z-10">
         <div className="mb-16 text-center">
           <h2 className="mb-2.5 text-4xl font-medium md:text-[46px] lg:text-[50px]">
-            What you receive with <span className="text-default-400">every membership</span>
+            Everything you need for <span className="text-default-400">wood finishing projects</span>
           </h2>
-          <p className="text-default-950">Our advanced testing tracks 100+ biomarkers to deliver a comprehensive perspective of your health status.</p>
+          <p className="text-default-950">Goodfine offers product guidance and trade support for professional and bulk applications.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3 lg:gap-7.5">
@@ -63,14 +63,14 @@ const MembershipFeatures = () => {
 
         <div className="mt-12.5 flex justify-center gap-7.5">
           <Link href="/about" className="bg-default-950 text-primary group inline-flex items-center justify-center gap-2.5 rounded-md px-7.5 py-5 text-lg transition-all">
-            About Healia
+            About Goodfine
             <i className="flex size-5 items-center justify-center transition-all duration-700 group-hover:rotate-180">
               <Image src={iconPrimary} alt="Icon" />
             </i>
           </Link>
 
           <Link href="/about" className="border-default-300 text-primary hover:border-primary inline-flex items-center justify-center gap-2.5 rounded-md border bg-transparent px-7.5 py-5 text-lg transition-all">
-            Talk to a Health Export
+            Talk to a Coatings Expert
           </Link>
         </div>
       </div>

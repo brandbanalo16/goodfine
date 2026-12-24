@@ -32,10 +32,31 @@ const contactCards = [
 
 const Hero = () => {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setSubmitError('')
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const data = Object.fromEntries(formData.entries())
+
+    try {
+      const response = await fetch('/api/mail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'contact', data }),
+      })
+      if (!response.ok) throw new Error('Unable to send your enquiry.')
+      setSubmitted(true)
+      form.reset()
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to send your enquiry.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -105,8 +126,8 @@ const Hero = () => {
             <div className="bg-default-50 p-6 sm:p-9 lg:p-10 xl:p-12">
               <div className="mb-6">
                 <span className="text-primary text-sm font-semibold tracking-wide">LET&apos;S GET STARTED</span>
-                <h2 className="text-default-950 mt-2 text-2xl font-semibold sm:text-3xl">Book an appointment</h2>
-                <p className="text-default-600 mt-2 text-sm leading-relaxed">Share a few details and our team can help you plan your painting project.</p>
+                <h2 className="text-default-950 mt-2 text-2xl font-semibold sm:text-3xl">Send a product enquiry</h2>
+                <p className="text-default-600 mt-2 text-sm leading-relaxed">Share a few details and our coatings team will help you with pricing and product guidance.</p>
               </div>
 
               {submitted ? (
@@ -253,11 +274,13 @@ const Hero = () => {
 
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="bg-primary text-default-950 hover:bg-default-950 inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-semibold transition-colors hover:text-white sm:col-span-2"
                   >
-                    Send enquiry
+                    {submitting ? 'Sending...' : 'Send enquiry'}
                     <Icon icon="tabler:arrow-up-right" className="size-4" aria-hidden="true" />
                   </button>
+                  {submitError && <p className="text-sm text-red-600 sm:col-span-2">{submitError}</p>}
                 </form>
               )}
             </div>

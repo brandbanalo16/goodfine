@@ -2,6 +2,7 @@
 
 import runningImage from '@/assets/images/other/running.png'
 import { Icon } from '@iconify/react'
+import { FormEvent, useState } from 'react'
 
 const productUsps = [
   {
@@ -23,7 +24,34 @@ const productSpecifications = [
   { label: 'Supply Model', value: 'Direct Manufacturer & Bulk Distributor' },
 ]
 
+
 const WhyChoose = () => {
+  const [submitting, setSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setSubmitting(true)
+    setError('')
+    const form = event.currentTarget
+    const data = Object.fromEntries(new FormData(form).entries())
+    try {
+      const response = await fetch('/api/mail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'contact', data }),
+      })
+      if (!response.ok) throw new Error('Unable to send your enquiry.')
+      setSubmitted(true)
+      form.reset()
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : 'Unable to send your enquiry.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   return (
     <section className="site-layout-full-width relative w-full overflow-hidden bg-cover bg-center bg-no-repeat px-4 py-12 sm:px-6 md:py-16 lg:px-10 lg:py-20" style={{ backgroundImage: `linear-gradient(#3c2219b3, #3c2219b3), url(${runningImage.src})` }}>
       <div className="mx-auto w-full max-w-[1440px]">
@@ -70,11 +98,11 @@ const WhyChoose = () => {
           <div className="bg-default-50 p-6 sm:p-9 lg:p-10 xl:p-12">
             <div className="mb-6">
               <span className="text-primary text-sm font-semibold tracking-wide">LET’S GET STARTED</span>
-              <h2 className="text-default-950 mt-2 text-2xl font-semibold sm:text-3xl">Book an appointment</h2>
-              <p className="text-default-600 mt-2 text-sm leading-relaxed">Share a few details and our team can help you plan your painting project.</p>
+              <h2 className="text-default-950 mt-2 text-2xl font-semibold sm:text-3xl">{submitted ? 'Thank you for contacting us' : 'Send a product enquiry'}</h2>
+              <p className="text-default-600 mt-2 text-sm leading-relaxed">{submitted ? 'Our team will review your requirements and get back to you shortly.' : 'Share a few details and our coatings team will help you with pricing and product guidance.'}</p>
             </div>
 
-            <form className="grid gap-4 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
+            {!submitted && <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
               <div>
                 <label htmlFor="appointment-name" className="text-default-800 mb-1.5 block text-sm font-medium">
                   Name<span className="text-primary">*</span>
@@ -196,11 +224,12 @@ const WhyChoose = () => {
                 .
               </p>
 
-              <button type="submit" className="bg-primary text-default-950 hover:bg-default-950 inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-semibold transition-colors hover:text-white sm:col-span-2">
-                Book an appointment
+              <button type="submit" disabled={submitting} className="bg-primary text-default-950 hover:bg-default-950 inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-semibold transition-colors hover:text-white sm:col-span-2">
+                {submitting ? 'Sending...' : 'Send enquiry'}
                 <Icon icon="tabler:arrow-up-right" className="size-4" aria-hidden="true" />
               </button>
-            </form>
+              {error && <p className="text-sm text-red-600 sm:col-span-2">{error}</p>}
+            </form>}
           </div>
         </div>
       </div>

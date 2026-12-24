@@ -1,4 +1,4 @@
-import aboutInterior from '@/assets/images/other/about-interior.png'
+import aboutInterior from '@/assets/images/extra/clear-finish-desk-about-us-page.webp'
 import iconDark from '@/assets/images/other/icon-dark.svg'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
@@ -51,11 +51,12 @@ const Mission = () => {
 
             {/* Right side: Image */}
             <div className="lg:col-span-5">
-              <div className="relative mx-auto w-full max-w-[500px] lg:max-w-none overflow-hidden rounded-2xl shadow-lg border border-default-200">
+              <div className="relative mx-auto flex aspect-[4/3] w-full max-w-[500px] items-center justify-center overflow-hidden rounded-2xl border border-default-200 bg-[#f5efe7] shadow-lg lg:max-w-none">
                 <Image
                   src={aboutInterior}
                   alt="Elevating the beauty and durability of wooden surfaces"
-                  className="w-full h-auto object-cover transition-transform duration-700 hover:scale-105"
+                  fill
+                  className="object-contain transition-transform duration-700 hover:scale-[1.02]"
                   sizes="(max-width: 1024px) 90vw, 40vw"
                   priority
                 />

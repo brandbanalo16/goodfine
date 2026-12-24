@@ -18,21 +18,21 @@ export type LabsType = {
 const labsData: LabsType[] = [
   {
     image: lab1,
-    title: 'Blood Test Lab',
-    email: 'bennett@example.com',
-    phone: '+1 555-0101',
-    phoneRaw: '+1555-0101',
-    address: '12 Willow Lane, Apt 4B, Portland, OR 97201, USA',
-    link: '/blog-details',
+    title: 'Goodfine Sales Office',
+    email: 'info@goodfine.in',
+    phone: '+91 8860880940',
+    phoneRaw: '+918860880940',
+    address: 'B-122, Timber Market, Kirti Nagar, New Delhi - 110015',
+    link: '/contact',
   },
   {
     image: lab2,
-    title: 'Allergy lab',
-    email: 'jones@example.com',
-    phone: '+44 20 5550 1002',
-    phoneRaw: '+442055501002',
-    address: 'Flat 6, 22 Kingsbridge Road, London SW1A 2AA, United Kingdom',
-    link: '/blog-details',
+    title: 'Product Enquiry',
+    email: 'info@goodfine.in',
+    phone: '+91 8860880940',
+    phoneRaw: '+918860880940',
+    address: 'Pan-India wood coating and bulk supply support',
+    link: '/products',
   },
 ]
 
@@ -61,7 +61,7 @@ const Labs = () => {
                       <a href={`tel:${lab.phoneRaw}`} className="text-default-950 hover:text-primary">
                         {lab.phone}
                       </a>
-                      <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="lab-address">
+                      <a href="https://www.google.com/maps/search/?api=1&query=B-122%2C+Timber+Market%2C+Kirti+Nagar%2C+New+Delhi+-+110015" target="_blank" rel="noopener noreferrer" className="lab-address">
                         {lab.address}
                       </a>
                     </div>
@@ -74,7 +74,7 @@ const Labs = () => {
 
         <div className="mt-12.5 text-center">
           <Link href="/list-of-labs" className="bg-primary text-default-950 group inline-flex items-center justify-center gap-2.5 rounded-md px-7.5 py-5 text-lg transition-all">
-            View all Labs
+            Contact Goodfine
             <i className="flex size-5 items-center justify-center transition-all duration-700 group-hover:rotate-180">
               <Image src={iconDark} alt="Icon" />
             </i>

@@ -10,8 +10,8 @@ export type DetailsType = {
 }
 
 const detailsData: DetailsType = {
-  features: ['125+ health markers', 'Personalized plan', 'Track your true, Biological age', 'Tailored pricing for your needs', 'Your goals, your perfect plan'],
-  benefits: ['Cancel anytime', 'HSA/FSA eligible', 'Results in a week'],
+  features: ['Bulk and dealer pricing', 'Product compatibility guidance', 'Shade selection support', 'Pan-India supply options', 'Technical documentation'],
+  benefits: ['Flexible quantities', 'Direct manufacturer support', 'Trade enquiries welcome'],
 }
 
 const Details = () => {
@@ -22,9 +22,9 @@ const Details = () => {
           <div className="mb-12.5 grid gap-7.5 lg:grid-cols-5">
             <div className="lg:col-span-3">
               <h2 className="mb-5 text-4xl md:text-[46px] lg:text-[50px]">
-                Healia <br /> <span className="text-default-400">Membership</span>
+                Goodfine <br /> <span className="text-default-400">Trade Supply</span>
               </h2>
-              <p>To keep you on track with preventive care and regular testing.</p>
+              <p>Flexible supply options for retailers, workshops, manufacturers, and distributors.</p>
             </div>
 
             <div className="lg:col-span-2">
@@ -43,11 +43,11 @@ const Details = () => {
                   </label>
                 </div>
 
-                <p className="text-default-950">Cut $15,000 in costs down to $399</p>
+                <p className="text-default-950">Competitive bulk pricing based on quantity and location</p>
 
                 <div className="flex items-end">
-                  <h2 className="bg-[linear-gradient(90deg,var(--color-primary),#3c2219)] bg-clip-text text-4xl/none text-transparent md:text-[46px] lg:text-[50px]">$49</h2>
-                  <div>/ month</div>
+                  <h2 className="bg-[linear-gradient(90deg,var(--color-primary),#3c2219)] bg-clip-text text-4xl/none text-transparent md:text-[46px] lg:text-[50px]">Quote</h2>
+                  <div>by requirement</div>
                 </div>
               </div>
             </div>
@@ -62,7 +62,7 @@ const Details = () => {
             }}
             className="pricing-bottom"
           >
-            <div className="text-default-950 mb-5">What included</div>
+            <div className="text-default-950 mb-5">What is included</div>
 
             <div className="mb-5 flex flex-wrap items-center gap-4">
               {detailsData.features.map((feature, idx) => (
@@ -84,7 +84,7 @@ const Details = () => {
 
             <div className="grid">
               <Link href="/contact" className="bg-default-950 text-primary group inline-flex items-center justify-center gap-2.5 rounded-md px-7.5 py-5 text-lg transition-all">
-                Start Testing
+                Request Pricing
                 <span className="flex size-5 items-center justify-center transition-all duration-700 group-hover:rotate-180">
                   <Image src={iconPrimary} alt="Icon" />
                 </span>
