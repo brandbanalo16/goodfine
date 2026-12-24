@@ -11,23 +11,23 @@ export type FaqType = {
 
 const faqData: FaqType[] = [
   {
-    question: 'What makes Healia different from traditional lab testing?',
-    answer: 'Healia offers a smarter, data-driven approach to lab testing - combining results, insights, and personalized guidance in one seamless platform for better health decisions.',
+    question: 'Can Goodfine support product selection?',
+    answer: 'Yes. Share your substrate, application method, shade, quantity, and project requirements for product guidance.',
     active: true,
   },
   {
-    question: 'Do I need a doctor’s referral to get started?',
-    answer: 'No referral needed! You can book your test directly with Healia. We handle everything from lab scheduling to delivering your results in a simple, easy-to-understand format.',
+    question: 'Do you supply bulk and dealer orders?',
+    answer: 'Yes. Bulk supply and dealer support are available across India subject to product and location.',
     active: false,
   },
   {
-    question: 'How often should I get tested?',
-    answer: 'Testing frequency depends on your age, health status, and risk factors. Regular check-ups help detect issues early and keep you proactive about your health.',
+    question: 'How should I test a finish before full use?',
+    answer: 'Always test compatibility, adhesion, shade, drying, and appearance on a small concealed area or sample panel.',
     active: false,
   },
   {
-    question: 'How long does it take to receive my results?',
-    answer: 'Results are typically available within a few days, so you can quickly review and take action on your health insights.',
+    question: 'How can I request a product datasheet?',
+    answer: 'Contact Goodfine with the product name and required document; the technical team will share the available TDS or MSDS information.',
     active: false,
   },
 ]

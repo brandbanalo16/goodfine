@@ -3,18 +3,17 @@ const Content = () => {
     <>
       <section className="relative size-full overflow-hidden py-20 md:py-25 lg:py-35">
         <div className="container max-w-245!">
-          <h2 className="mb-2.5 text-[30px]">5 Proven strategies to extend your health</h2>
+          <h2 className="mb-2.5 text-[30px]">5 proven ways to improve wood finishing results</h2>
 
           <p className="mb-12.5">
-            Early detection can make all the difference. Identifying potential health risks before they develop ensures timely intervention and better outcomes. Awareness, action, and regular checks are the pillars of preventative health. Proactive health measures often prevent
-            complications before they escalate. Early screenings are not just tests—they are a way to safeguard your future, giving you control over your well-being. The sooner risks are identified, the more effective prevention becomes.
+            Consistent wood finishing starts with controlled surface preparation, the correct coating system, and a repeatable application process. Confirm substrate compatibility, prepare samples, and follow the technical datasheet before finishing the full project.
           </p>
 
           <ul className="mb-17.5 list-inside list-disc space-y-2.5" role="list">
-            <li>The standard chunk of Lorem Ipsum used since the 1500s.</li>
-            <li>reproduced below for those interested.</li>
-            <li>It is a long-established fact that a reader will.</li>
-            <li>distracted by the readable content of a page when looking at its layout.</li>
+            <li>Sand progressively and remove dust before coating.</li>
+            <li>Check stain, sealer, and topcoat compatibility.</li>
+            <li>Apply uniform coats and respect drying intervals.</li>
+            <li>Test the complete system on a concealed or sample area.</li>
           </ul>
 
           <p className="mb-12.5">
@@ -34,10 +33,9 @@ const Content = () => {
             ></iframe>
           </div>
 
-          <h2 className="mb-2.5 text-[32px]">Ten questions you should answer truthfully</h2>
+          <h2 className="mb-2.5 text-[32px]">Questions to resolve before full application</h2>
           <p className="mb-12.5">
-            All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem
-            Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.
+            Confirm the timber species or engineered substrate, desired sheen and shade, application method, local drying conditions, existing coating, and final use environment. These details determine which system is appropriate.
           </p>
 
           <blockquote className="bg-primary mb-10 rounded-lg p-12.5 text-white lg:-mx-15">

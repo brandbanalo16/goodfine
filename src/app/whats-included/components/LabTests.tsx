@@ -79,7 +79,7 @@ const LabTests = () => {
 
           <div>
             <div className="text-default-950 mb-5">
-              Included with your <span className="text-primary">$399</span> Healia membership
+              Available through <span className="text-primary">Goodfine</span> technical support
             </div>
 
             <Link href="/about" className="bg-primary text-default-950 group inline-flex items-center justify-center gap-2.5 rounded-md px-7.5 py-5 text-lg transition-all">

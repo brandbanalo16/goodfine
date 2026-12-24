@@ -10,30 +10,42 @@ import { FormEvent, useState } from 'react'
 const Footer = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
+  const [newsletterError, setNewsletterError] = useState('')
+  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false)
 
-  const handleSubscribe = (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault()
     if (!newsletterEmail) return
-    setSubscribed(true)
-    setTimeout(() => {
+    setNewsletterSubmitting(true)
+    setNewsletterError('')
+    try {
+      const response = await fetch('/api/mail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'newsletter', data: { email: newsletterEmail } }),
+      })
+      if (!response.ok) throw new Error('Unable to subscribe.')
+      setSubscribed(true)
       setNewsletterEmail('')
-      setSubscribed(false)
-    }, 4000)
+      setTimeout(() => setSubscribed(false), 4000)
+    } catch (error) {
+      setNewsletterError(error instanceof Error ? error.message : 'Unable to subscribe.')
+    } finally {
+      setNewsletterSubmitting(false)
+    }
   }
 
   const socialLinks = [
-    { name: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://facebook.com' },
-    { name: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://instagram.com' },
-    { name: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://linkedin.com' },
-    { name: 'YouTube', icon: 'tabler:brand-youtube', href: 'https://youtube.com' },
-    { name: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: 'https://wa.me/' },
+    { name: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/share/17uqDFjvwP/' },
+    { name: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/goodfine__/' },
+    { name: 'WhatsApp', icon: 'tabler:brand-whatsapp', href: 'https://wa.me/918860880940?text=Hello%20Goodfine%2C%20I%20want%20to%20make%20a%20product%20enquiry.' },
   ]
 
   const companyLinks = [
-    { label: 'About Goodfine', href: '/about' },
-    { label: 'Our Philosophy', href: '/about#mission' },
-    { label: 'Articles & Insights', href: '/blog' },
-    { label: 'Customer Reviews', href: '/reviews' },
+    { label: 'Home', href: '/home' },
+    { label: 'About', href: '/about' },
+    { label: 'Category', href: '/products#categories' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact Us', href: '/contact' },
   ]
 
@@ -45,15 +57,6 @@ const Footer = () => {
     { label: 'Wood Filler Solutions', href: '/products/category/wood-filler' },
     { label: 'Industrial Thinners', href: '/products/category/packing-thinner' },
     { label: 'Premium Wood Finish', href: '/products/premium-wood-finish' },
-  ]
-
-  const supportLinks = [
-    { label: 'Request a Quote', href: '/contact' },
-    { label: 'Technical Documentation', href: '/contact' },
-    { label: 'Bulk & Dealer Enquiries', href: '/products#categories' },
-    { label: 'Help & FAQs', href: '/faqs' },
-    { label: 'Privacy Policy', href: '/privacy-policy' },
-    { label: 'Terms & Conditions', href: '/terms-conditions' },
   ]
 
   return (
@@ -174,15 +177,31 @@ const Footer = () => {
           {/* Support & Newsletter Column */}
           <div className="lg:col-span-3 space-y-6">
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold tracking-wider text-[#3c2219] uppercase">Support</h3>
+              <h3 className="text-sm font-semibold tracking-wider text-[#3c2219] uppercase">Contact</h3>
               <ul className="space-y-3 text-sm">
-                {supportLinks.slice(0, 4).map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href} className="inline-block text-[#6f564b] transition-colors duration-200 hover:text-[#3c2219]">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                <li>
+                  <a href="tel:+918860880940" className="flex items-start gap-2.5 text-[#6f564b] transition-colors duration-200 hover:text-[#3c2219]">
+                    <Icon icon="tabler:phone" className="mt-0.5 size-4 shrink-0" />
+                    <span>+91 8860880940</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:info@goodfine.in" className="flex items-start gap-2.5 break-all text-[#6f564b] transition-colors duration-200 hover:text-[#3c2219]">
+                    <Icon icon="tabler:mail" className="mt-0.5 size-4 shrink-0" />
+                    <span>info@goodfine.in</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=B-122%2C+Timber+Market%2C+Kirti+Nagar%2C+New+Delhi+-+110015"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2.5 text-[#6f564b] transition-colors duration-200 hover:text-[#3c2219]"
+                  >
+                    <Icon icon="tabler:map-pin" className="mt-0.5 size-4 shrink-0" />
+                    <span>B-122, Timber Market, Kirti Nagar, New Delhi - 110015</span>
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -210,12 +229,14 @@ const Footer = () => {
                   />
                   <button
                     type="submit"
+                    disabled={newsletterSubmitting}
                     className="inline-flex shrink-0 items-center justify-center rounded-e-lg bg-[#3c2219] px-4 py-2 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#5a392b]"
                   >
-                    Subscribe
+                    {newsletterSubmitting ? 'Sending' : 'Subscribe'}
                   </button>
                 </form>
               )}
+              {newsletterError && <p className="mt-2 text-xs text-red-600">{newsletterError}</p>}
             </div>
           </div>
         </div>
@@ -234,12 +255,6 @@ const Footer = () => {
             </Link>
             <Link href="/terms-conditions" className="transition-colors hover:text-[#3c2219]">
               Terms &amp; Conditions
-            </Link>
-            <Link href="/faqs" className="transition-colors hover:text-[#3c2219]">
-              FAQs
-            </Link>
-            <Link href="/contact" className="transition-colors hover:text-[#3c2219]">
-              Support
             </Link>
           </div>
         </div>

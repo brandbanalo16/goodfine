@@ -14,46 +14,14 @@ export type ListType = {
 }
 
 const listData: ListType[] = [
-  {
-    question: 'What is Healia?',
-    answer: 'Healia is a smart health platform that simplifies lab testing, tracking, and insights - all in one place.',
-    active: true,
-  },
-  {
-    question: 'How does Healia work?',
-    answer: 'You choose your test, visit a partner lab, and receive personalized results with expert guidance online.',
-    active: false,
-  },
-  {
-    question: 'Do I need a doctor’s prescription?',
-    answer: 'Most Healia tests can be booked directly - no prescription required.',
-    active: false,
-  },
-  {
-    question: 'Can I talk to a doctor about my results?',
-    answer: 'Yes, you can book a consultation with a medical expert directly through your Healia account.',
-    active: false,
-  },
-  {
-    question: 'How often should I get tested?',
-    answer: 'It depends on your health goals. Most people benefit from testing every 3–6 months.',
-    active: false,
-  },
-  {
-    question: 'What payment methods do you accept?',
-    answer: 'We accept all major credit/debit cards and secure digital payment options.',
-    active: false,
-  },
-  {
-    question: 'Can I share my results with my doctor?',
-    answer: 'Yes, you can easily download or share your reports with any healthcare provider.',
-    active: false,
-  },
-  {
-    question: 'What if I have a question about my results?',
-    answer: 'You can message our support team or schedule a consultation anytime.',
-    active: false,
-  },
+  { question: 'What products does Goodfine manufacture?', answer: 'Goodfine manufactures wood coatings, PU coatings, NC paints, wood stains, wood fillers, hardeners, and compatible thinners.', active: true },
+  { question: 'Do you support bulk and dealer orders?', answer: 'Yes. We supply bulk quantities and work with paint retailers, furniture manufacturers, contractors, dealers, and distributors across India.', active: false },
+  { question: 'How can I request a technical datasheet?', answer: 'Send the product name and your requirement through our contact form or WhatsApp. Our technical team will share the available documentation.', active: false },
+  { question: 'Can Goodfine help with product compatibility?', answer: 'Yes. Please share the substrate, existing coating system, application method, and finish requirement before using a product.', active: false },
+  { question: 'How do I place a product enquiry?', answer: 'Use the product enquiry form, contact page, or WhatsApp button. Include the product, quantity, shade, and delivery location.', active: false },
+  { question: 'Do you ship across India?', answer: 'Goodfine supports pan-India distribution. Delivery availability and transport charges depend on quantity and your location.', active: false },
+  { question: 'Can I get shade or formulation support?', answer: 'Yes. Our team can guide shade selection and discuss suitable formulations for compatible workshop and industrial applications.', active: false },
+  { question: 'How quickly will your team respond?', answer: 'Enquiries are normally reviewed during business hours, Monday to Saturday, and our team will contact you as soon as possible.', active: false },
 ]
 
 const List = () => {

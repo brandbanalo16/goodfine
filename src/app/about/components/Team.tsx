@@ -34,7 +34,7 @@ const Team = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 className="text-lg font-bold text-white tracking-tight">Founder &amp; Managing Director</h3>
-                        <p className="text-xs font-medium text-primary">Goodfine (KC Good Shine Paints)</p>
+                        <p className="text-xs font-medium text-primary">Goodfine</p>
                       </div>
                       <span className="flex size-10 items-center justify-center rounded-full bg-primary/20 text-primary">
                         <Icon icon="tabler:certificate" className="size-5" />

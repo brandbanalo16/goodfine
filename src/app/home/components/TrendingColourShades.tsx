@@ -80,7 +80,7 @@ const TrendingColourShades = () => {
               className="object-cover object-center"
             />
           </div>
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(25,10,7,0.92)_0%,rgba(25,10,7,0.72)_37%,rgba(55,23,13,0.48)_58%,rgba(74,28,12,0.82)_100%)]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(25,10,7,0.96)_0%,rgba(25,10,7,0.88)_37%,rgba(55,23,13,0.72)_58%,rgba(74,28,12,0.94)_100%)]" />
           <div className="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:4px_4px]" />
 
           <div className="grid min-h-[560px] grid-cols-1 sm:min-h-[620px] lg:min-h-[590px] lg:grid-cols-[34%_38%_28%]">
@@ -104,7 +104,7 @@ const TrendingColourShades = () => {
                     role="tab"
                     aria-selected={activeIndex === index}
                     onClick={() => setActiveIndex(index)}
-                    className={`group relative flex min-h-14 cursor-pointer items-center justify-end border-y border-transparent pr-12 text-right text-lg font-semibold text-white transition-all duration-300 sm:text-xl ${
+                    className={`group relative flex min-h-14 cursor-pointer items-center justify-end border-y border-transparent pr-12 text-right text-lg font-semibold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,.85)] transition-all duration-300 sm:text-xl ${
                       activeIndex === index ? 'border-y-white/55' : 'hover:border-y-white/20'
                     }`}
                   >
@@ -125,9 +125,9 @@ const TrendingColourShades = () => {
             </div>
 
             <div className="flex items-center justify-center px-6 pb-9 lg:px-5 lg:pb-0">
-              <div key={activeFinish.productName} className="w-full max-w-[300px] text-center text-white animate-[fadeIn_0.35s_ease-out]">
-                <div className="mx-auto mb-5 flex h-[210px] w-[210px] items-center justify-center rounded-full border border-white/10 bg-white/[0.07] shadow-[0_18px_45px_rgba(20,8,4,0.28)] backdrop-blur-sm">
-                  <div className="relative h-[160px] w-[160px]">
+              <div key={activeFinish.productName} className="w-full max-w-[300px] rounded-2xl border border-white/10 bg-[#32180f]/55 px-3 py-5 text-center text-white backdrop-blur-md animate-[fadeIn_0.35s_ease-out]">
+                <div className="mx-auto mb-5 flex h-[210px] w-[210px] items-center justify-center rounded-full border border-white/20 bg-white shadow-[0_18px_45px_rgba(20,8,4,0.38)]">
+                  <div className="relative h-[160px] w-[160px] overflow-hidden rounded-full bg-white p-2">
                     <Image
                       src={activeFinish.productImage}
                       alt={activeFinish.productName}
@@ -137,8 +137,10 @@ const TrendingColourShades = () => {
                     />
                   </div>
                 </div>
-                <h3 className="text-xl leading-tight font-bold sm:text-2xl">{activeFinish.productName}</h3>
-                <p className="mt-3 text-xs font-semibold tracking-[0.08em] text-white/75 uppercase">{activeFinish.productLabel}</p>
+                <h3 className="rounded-lg bg-[#24150f]/90 px-3 py-2 text-xl leading-tight font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,.8)] sm:text-2xl">
+                  {activeFinish.productName}
+                </h3>
+                <p className="mt-3 rounded-md border border-white/15 bg-[#24150f]/75 px-2 py-1.5 text-xs font-semibold tracking-[0.08em] text-white uppercase">{activeFinish.productLabel}</p>
                 <Link
                   href={activeFinish.href}
                   className="mt-5 inline-flex min-h-11 w-full max-w-[225px] items-center justify-center gap-3 rounded-full border border-white/75 px-5 text-sm font-bold text-white transition-all duration-300 hover:bg-white hover:text-[#4b2416]"

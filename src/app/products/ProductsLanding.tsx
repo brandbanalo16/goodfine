@@ -7,6 +7,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
+import WhyChoose from '@/app/home/components/WhyChoose'
 
 const ProductsLanding = () => {
   const [search, setSearch] = useState('')
@@ -111,6 +112,8 @@ const ProductsLanding = () => {
           </div>
         )}
       </section>
+
+      <WhyChoose />
 
       <section className="mx-auto w-full max-w-[1440px] px-4 pb-14 sm:px-6 md:pb-20 lg:px-10" aria-labelledby="lifestyle-title">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#3c2219]">

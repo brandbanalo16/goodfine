@@ -1,100 +1,44 @@
-import Image, { StaticImageData } from 'next/image'
+import Image from 'next/image'
 import Link from 'next/link'
+import blogData from '@/data/blogs.json'
+import { blogImages } from '@/data/blogImages'
+import type { BlogPost } from '@/data/blogTypes'
 
-import blog1 from '@/assets/images/blog/1.png'
-import blog2 from '@/assets/images/blog/2.png'
-import blog3 from '@/assets/images/blog/3.png'
-import blog4 from '@/assets/images/blog/4.png'
-import blog5 from '@/assets/images/blog/5.png'
-import blog6 from '@/assets/images/blog/6.png'
-
-export type GridType = {
-  title: string
-  description: string
-  image: StaticImageData
-  category: string
-  date: string
-  isFeatured?: boolean
-}
-
-const gridData: GridType[] = [
-  {
-    title: '5 Proven strategies to extend your health',
-    description: 'Discover evidence-backed methods to not just live longer, but live healthier and more active years.',
-    image: blog1,
-    category: 'Longevity',
-    date: 'Feb 13, 2026',
-    isFeatured: true,
-  },
-  {
-    title: 'Why early screening is the key to prevention',
-    description: 'Understand how proactive testing helps detect risks before they become health problems.',
-    image: blog2,
-    category: 'Preventive',
-    date: 'Feb 13, 2026',
-  },
-  {
-    title: 'Why early screening is the key to prevention',
-    description: 'Understand how proactive testing helps detect risks before they become health problems.',
-    image: blog3,
-    category: 'Preventive',
-    date: 'Feb 13, 2026',
-  },
-  {
-    title: 'Why early screening is the key to prevention',
-    description: 'Understand how proactive testing helps detect risks before they become health problems.',
-    image: blog4,
-    category: 'Preventive',
-    date: 'Feb 13, 2026',
-  },
-  {
-    title: 'Why early screening is the key to prevention',
-    description: 'Understand how proactive testing helps detect risks before they become health problems.',
-    image: blog5,
-    category: 'Preventive',
-    date: 'Feb 13, 2026',
-  },
-  {
-    title: 'Why early screening is the key to prevention',
-    description: 'Understand how proactive testing helps detect risks before they become health problems.',
-    image: blog6,
-    category: 'Preventive',
-    date: 'Feb 13, 2026',
-  },
-]
+const gridData = blogData.blogs as BlogPost[]
 
 const Grid = () => {
-  const featuredItem = gridData.find((item) => item.isFeatured)
-  const columnItems = gridData.filter((item) => !item.isFeatured).slice(0, 2)
-  const bottomItems = gridData.filter((item) => !item.isFeatured).slice(2)
+  const bottomItems = gridData
 
   return (
     <section className="relative size-full overflow-hidden py-20 md:py-25 lg:py-35">
       <div className="container-fluid">
         <div className="mb-10 grid gap-5 md:grid-cols-3">
-          <div className="col-span-3">
-            <div className="grid grid-cols-7 gap-5">
-            </div>
-          </div>
-
-          {/* Bottom Grid Items */}
+          {/* Coating articles */}
           {bottomItems.map((item) => (
-            <div key={item.image.src}>
+            <div key={item.slug}>
               <div className="group relative rounded-2xl bg-white">
-                <Link href="/blog-details" className="absolute inset-0 z-1"></Link>
-                <div className="h-75 overflow-hidden rounded-t-2xl">
-                  <Image src={item.image} alt={item.title} className="size-full overflow-hidden object-cover transition-all duration-500 group-hover:scale-110" />
+                <Link href={`/blog/${item.slug}`} aria-label={item.title} className="absolute inset-0 z-1"></Link>
+                <div className="aspect-[16/9] overflow-hidden rounded-t-2xl bg-[#f4ede5]">
+                  <Image
+                    src={blogImages[item.featuredImage.src as keyof typeof blogImages]}
+                    alt={item.featuredImage.alt}
+                    title={item.featuredImage.title}
+                    width={1200}
+                    height={675}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
                 </div>
 
                 <div className="p-5">
                   <div className="mb-5 flex items-center gap-2.5">
                     <div className="bg-default-100 text-primary rounded-full px-4 py-1 text-sm">{item.category}</div>
-                    <p>{item.date}</p>
+                    <p>{new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${item.publishedDate}T00:00:00`))}</p>
                   </div>
 
                   <h2 className="mb-5 text-[22px]">{item.title}</h2>
 
-                  <p>{item.description}</p>
+                  <p>{item.excerpt}</p>
                 </div>
               </div>
             </div>

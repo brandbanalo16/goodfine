@@ -95,7 +95,7 @@ const ProductDetail = () => {
 
   const createWhatsAppUrl = (details: string) => {
     const message = ['Hello Good Fine, I would like to enquire about Premium Wood Finish.', `Finish: ${selectedFinish}`, `Pack size: ${selectedPack}`, `Quantity: ${quantity}`, details].filter(Boolean).join('\n')
-    const url = new URL('https://wa.me/')
+    const url = new URL('https://wa.me/918860880940')
     url.searchParams.set('text', message)
     return url.toString()
   }

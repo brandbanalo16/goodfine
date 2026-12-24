@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-const bulletItemsData: string[] = ['Detects thyroid issues early', 'Spots autoimmune risks in advance', 'Optimizes metabolism & weight']
+const bulletItemsData: string[] = ['Compatible system guidance', 'Consistent application support', 'Shade and finish consultation']
 
 const SplitFeature = () => {
   return (
@@ -12,7 +12,7 @@ const SplitFeature = () => {
       <div className="container-fluid">
         <div className="grid gap-4 lg:grid-cols-2 lg:gap-24">
           <div>
-            <h3 className="text-primary mb-10 text-[22px]">Unlock hidden patterns in thyroid health</h3>
+            <h3 className="text-primary mb-10 text-[22px]">Professional wood coating support</h3>
 
             <div className="mb-7.5 flex items-center gap-7.5">
               <div className="bg-default-700 flex size-25 items-center justify-center rounded-full">
@@ -20,14 +20,14 @@ const SplitFeature = () => {
               </div>
 
               <h2 className="text-default-50 text-[47px] lg:text-[70px]">
-                <span data-target="55">55</span>%
+                <span data-target="100">100</span>%
               </h2>
             </div>
 
-            <h2 className="text-default-50 mb-7.5 text-2xl text-4xl md:text-[46px] lg:text-[50px]">Achieved better sleep quality</h2>
-            <p className="text-default-300">With continuous tracking and personalized insights, we make sure you don't just manage thyroid symptoms — you address root causes for lasting health improvements.</p>
+            <h2 className="text-default-50 mb-7.5 text-2xl text-4xl md:text-[46px] lg:text-[50px]">Consistent workshop results</h2>
+            <p className="text-default-300">Our team helps you select compatible stains, sealers, thinners, and topcoats for a repeatable finish across your furniture and interior projects.</p>
 
-            <div className="text-default-300 mt-20 text-sm">Normal TSH/FT4. low FT3 (+ high rT3)</div>
+            <div className="text-default-300 mt-20 text-sm">Product compatibility should always be confirmed for the exact substrate and finishing system.</div>
           </div>
 
           <div className="bg-default-700 rounded-xl p-5 pt-12.5">
@@ -38,17 +38,17 @@ const SplitFeature = () => {
 
               <div className="md:col-span-2">
                 <div className="mb-12.5">
-                  <h3 className="text-default-50 mb-2.5 text-[22px]">TSH (Thyroid Stimulating Hormone)</h3>
-                  <p className="text-default-300">First-line indicator of thyroid health.</p>
+                  <h3 className="text-default-50 mb-2.5 text-[22px]">Complete coating system</h3>
+                  <p className="text-default-300">Stain, sealer, topcoat, and thinner guidance.</p>
                 </div>
 
                 <div className="mb-12.5 space-y-1.5 text-center">
-                  <div className="text-xs">Healthy</div>
+                  <div className="text-xs">Application control</div>
                   <div className="bg-default-100 relative flex h-5 w-full justify-evenly">
                     <div className="bg-primary h-5 w-1"></div>
                     <div className="bg-primary h-5 w-1"></div>
                   </div>
-                  <div className="text-xs">Range</div>
+                  <div className="text-xs">Project suitability</div>
 
                   <div className="-mt-5.5 flex justify-evenly text-sm">
                     <div className="text-center">
