@@ -5,32 +5,33 @@ import logoLight from '@/assets/images/logo-main.webp'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FormEvent, useState } from 'react'
+import { submitMail } from '@/lib/mail-client'
+import { FormEvent, useRef, useState } from 'react'
 
 const Footer = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const [newsletterError, setNewsletterError] = useState('')
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false)
+  const newsletterSubmissionLock = useRef(false)
 
-  const handleSubscribe = async (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!newsletterEmail) return
+    if (newsletterSubmissionLock.current || !newsletterEmail) return
+    newsletterSubmissionLock.current = true
     setNewsletterSubmitting(true)
     setNewsletterError('')
     try {
-      const response = await fetch('/api/mail', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'newsletter', data: { email: newsletterEmail } }),
-      })
-      if (!response.ok) throw new Error('Unable to subscribe.')
+      const form = e.currentTarget
+      const data = Object.fromEntries(new FormData(form).entries())
+      await submitMail('newsletter', data)
       setSubscribed(true)
       setNewsletterEmail('')
       setTimeout(() => setSubscribed(false), 4000)
     } catch (error) {
       setNewsletterError(error instanceof Error ? error.message : 'Unable to subscribe.')
     } finally {
+      newsletterSubmissionLock.current = false
       setNewsletterSubmitting(false)
     }
   }
@@ -219,8 +220,12 @@ const Footer = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="mt-3 flex">
+                  <div className="hidden" aria-hidden="true">
+                    <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <input
                     type="email"
+                    name="email"
                     required
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}

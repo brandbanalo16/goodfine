@@ -7,7 +7,8 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FormEvent, useEffect, useState } from 'react'
+import { submitMail } from '@/lib/mail-client'
+import { FormEvent, useEffect, useRef, useState } from 'react'
 
 export type SubNavigationType = {
   label: string
@@ -41,6 +42,7 @@ const Topbar = () => {
   const [quoteSubmitting, setQuoteSubmitting] = useState(false)
   const [quoteSubmitted, setQuoteSubmitted] = useState(false)
   const [quoteError, setQuoteError] = useState('')
+  const quoteSubmissionLock = useRef(false)
 
   const openQuote = () => {
     setQuoteSubmitted(false)
@@ -54,23 +56,21 @@ const Topbar = () => {
 
   const handleQuoteSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (quoteSubmissionLock.current) return
+    quoteSubmissionLock.current = true
     setQuoteSubmitting(true)
     setQuoteError('')
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
 
     try {
-      const response = await fetch('/api/mail', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', data }),
-      })
-      if (!response.ok) throw new Error('Unable to send your quote request.')
+      await submitMail('contact', data)
       setQuoteSubmitted(true)
       form.reset()
     } catch (error) {
       setQuoteError(error instanceof Error ? error.message : 'Unable to send your quote request.')
     } finally {
+      quoteSubmissionLock.current = false
       setQuoteSubmitting(false)
     }
   }
@@ -379,6 +379,9 @@ const Topbar = () => {
                   </div>
 
                   <form className="mt-7 grid gap-4 sm:grid-cols-2" onSubmit={handleQuoteSubmit}>
+                    <div className="hidden" aria-hidden="true">
+                      <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                    </div>
                     <div>
                       <label htmlFor="quote-name" className="mb-1.5 block text-sm font-semibold text-[#3c2219]">Full name *</label>
                       <input id="quote-name" name="name" type="text" autoComplete="name" required placeholder="Enter your name" className="w-full rounded-xl border border-[#dfd2c8] bg-[#fcfaf7] px-4 py-3.5 text-sm text-[#3c2219] outline-none transition placeholder:text-[#a49287] focus:border-[#3c2219] focus:ring-4 focus:ring-[#3c2219]/5" />

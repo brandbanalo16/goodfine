@@ -4,7 +4,8 @@ import pageBanner from '@/assets/images/bg/page-banner.png'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FormEvent, useState } from 'react'
+import { submitMail } from '@/lib/mail-client'
+import { FormEvent, useRef, useState } from 'react'
 
 const contactCards = [
   {
@@ -34,9 +35,12 @@ const Hero = () => {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const submissionLock = useRef(false)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (submissionLock.current) return
+    submissionLock.current = true
     setSubmitting(true)
     setSubmitError('')
     const form = event.currentTarget
@@ -44,17 +48,13 @@ const Hero = () => {
     const data = Object.fromEntries(formData.entries())
 
     try {
-      const response = await fetch('/api/mail', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', data }),
-      })
-      if (!response.ok) throw new Error('Unable to send your enquiry.')
+      await submitMail('contact', data)
       setSubmitted(true)
       form.reset()
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Unable to send your enquiry.')
     } finally {
+      submissionLock.current = false
       setSubmitting(false)
     }
   }
@@ -147,6 +147,9 @@ const Hero = () => {
                 </div>
               ) : (
                 <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
+                  <div className="hidden" aria-hidden="true">
+                    <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div>
                     <label htmlFor="contact-name" className="text-default-800 mb-1.5 block text-sm font-medium">
                       Name<span className="text-primary">*</span>

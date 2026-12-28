@@ -31,26 +31,22 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Mail configuration
 
-The contact, product enquiry, and newsletter forms support SMTP and Resend. Choose one provider and configure its variables in the live server's **server-side** environment settings:
+The contact, product enquiry, newsletter, quote, and product-detail forms send through the Next.js Node.js API route using Nodemailer and SMTP.
 
-### SMTP (default)
+1. Copy `.env.example` to `.env.local`.
+2. Set `SMTP_USER` and `SMTP_PASS` to the sending mailbox and its app password; set `MAIL_TO` to the receiving inbox.
+3. For Gmail, enable 2-Step Verification and create an App Password. Use `smtp.gmail.com`, port `465`, and `SMTP_SECURE=true`. For port `587`, use `SMTP_SECURE=false` (STARTTLS).
+4. Restart the local server after changing environment variables.
 
-Set `MAIL_PROVIDER=smtp` (or omit it), `MAIL_HOST`, `MAIL_USER`, and `MAIL_PASS`. `MAIL_PORT` defaults to `465`; use `465` with `MAIL_SECURE=true` or `587` with `MAIL_SECURE=false`. `MAIL_FROM` defaults to `MAIL_USER`, `MAIL_TO` defaults to `MAIL_USER`, and `MAIL_BCC` is optional. The sender must be authorized by the mail provider.
+Keep `.env.local` and all real credentials out of GitHub. `.env.local` is ignored by Git; `.env.example` contains placeholders only.
 
-- Google Workspace/Gmail: `MAIL_HOST=smtp.gmail.com`; `MAIL_PASS` must be a Google App Password, not the normal account password. App Passwords require 2-Step Verification.
-- Hostinger Email: use `MAIL_HOST=smtp.hostinger.com`, port `465` with secure TLS or port `587` with STARTTLS, and the full mailbox address/password. Confirm the SMTP host shown in the Hostinger email account settings.
+### Deployment
 
-### Resend (recommended for serverless hosts)
+- **Vercel:** add all six variables from `.env.example` under Project Settings → Environment Variables for the Production environment, then redeploy. Add them to Preview separately if needed.
+- **Node.js hosting:** configure the same variables in the host's server-side environment and restart/redeploy the Next.js application. SMTP access to the selected host/port must be allowed.
+- **GitHub:** GitHub is version control/CI, not the mail runtime. GitHub Pages cannot run this API route. Deploy the Next.js app to Vercel or another Node.js host; if GitHub Actions deploys it, put secrets in the deployment target's environment rather than source files.
 
-Set `MAIL_PROVIDER=resend`, `RESEND_API_KEY`, `MAIL_FROM`, and `MAIL_TO`. Verify the sender domain/address with Resend first. This uses HTTPS and does not require SMTP ports or `MAIL_HOST`, `MAIL_USER`, or `MAIL_PASS`.
-
-### Hosting requirements
-
-- Vercel can run this Next.js API route. Set variables in the **Production** environment and redeploy; use Resend if the SMTP provider or network blocks outbound SMTP.
-- Hostinger must run the app as a Next.js/Node.js application for `/api/mail` to execute. A static file upload cannot run the route; configure environment variables in the Node app and restart/redeploy it.
-- GitHub is a source repository, not an application server. GitHub Pages serves static files and cannot run this API route. Deploy the Next.js app to Vercel or a Node.js host such as Hostinger. A GitHub Actions workflow can deploy the app, but it does not itself host the API.
-
-Keep credentials server-side; never use `NEXT_PUBLIC_` prefixes or commit secrets. Production and preview environments need their own variables. The API returns safe `details` for missing or malformed configuration; mail-provider send failures are logged server-side without logging credentials.
+The API validates fields, escapes HTML, uses the customer's valid email as `Reply-To`, rejects honeypot submissions, and limits each IP to five valid attempts per ten minutes per warm Node.js process. This in-memory limit is best-effort on serverless platforms because separate function instances do not share memory.
 
 ## Deploy on Vercel
 

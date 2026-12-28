@@ -2,7 +2,8 @@
 
 import runningImage from '@/assets/images/other/running.png'
 import { Icon } from '@iconify/react'
-import { FormEvent, useState } from 'react'
+import { submitMail } from '@/lib/mail-client'
+import { FormEvent, useRef, useState } from 'react'
 
 const productUsps = [
   {
@@ -29,25 +30,24 @@ const WhyChoose = () => {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+  const submissionLock = useRef(false)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (submissionLock.current) return
+    submissionLock.current = true
     setSubmitting(true)
     setError('')
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
     try {
-      const response = await fetch('/api/mail', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', data }),
-      })
-      if (!response.ok) throw new Error('Unable to send your enquiry.')
+      await submitMail('contact', data)
       setSubmitted(true)
       form.reset()
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'Unable to send your enquiry.')
     } finally {
+      submissionLock.current = false
       setSubmitting(false)
     }
   }
@@ -103,6 +103,9 @@ const WhyChoose = () => {
             </div>
 
             {!submitted && <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
+              <div className="hidden" aria-hidden="true">
+                <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div>
                 <label htmlFor="appointment-name" className="text-default-800 mb-1.5 block text-sm font-medium">
                   Name<span className="text-primary">*</span>

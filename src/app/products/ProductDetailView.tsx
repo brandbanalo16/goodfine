@@ -14,7 +14,8 @@ import woodVisual6 from '@/assets/images/collections/color-6.webp'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FormEvent, useMemo, useState } from 'react'
+import { submitMail } from '@/lib/mail-client'
+import { FormEvent, useMemo, useRef, useState } from 'react'
 
 type ProductDetailViewProps = {
   category: CatalogCategory
@@ -27,6 +28,7 @@ export default function ProductDetailView({ category, product, categoryVisual }:
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
+  const formSubmissionLock = useRef(false)
   const [activeFaq, setActiveFaq] = useState<number | null>(0)
 
   // Inquiry form states
@@ -102,10 +104,13 @@ export default function ProductDetailView({ category, product, categoryVisual }:
   const availablePackSizes = ['500 ml', '1 Litre', '20 Litre Drum']
 
   // Handle inquiry submit
-  const handleInquirySubmit = async (e: FormEvent) => {
+  const handleInquirySubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (formSubmissionLock.current) return
+    formSubmissionLock.current = true
     setFormSubmitting(true)
     setFormError('')
+    const form = e.currentTarget
     const summary = [
       `Enquiry for: ${product.product_name} (${category.category_name})`,
       `Selected Shade/Variant: ${selectedVariant}`,
@@ -117,30 +122,31 @@ export default function ProductDetailView({ category, product, categoryVisual }:
     ].join('\n')
 
     try {
-      const response = await fetch('/api/mail', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'product',
-          data: {
-            name: clientName,
-            company: companyName || 'Not specified',
-            phone,
-            email,
-            productName: `${product.product_name} (${category.category_name})`,
-            selectedVariant,
-            message: message || 'Please provide quotation and technical details.',
-          },
-        }),
+      const honeypot = new FormData(form).get('website')
+      await submitMail('product', {
+        name: clientName,
+        company: companyName || 'Not specified',
+        phone,
+        email,
+        productName: `${product.product_name} (${category.category_name})`,
+        selectedVariant,
+        message: message || 'Please provide quotation and technical details.',
+        website: typeof honeypot === 'string' ? honeypot : '',
       })
-      if (!response.ok) throw new Error('Unable to send your enquiry.')
 
       const whatsappUrl = `https://wa.me/918860880940?text=${encodeURIComponent(summary)}`
       window.open(whatsappUrl, '_blank')
       setFormSubmitted(true)
+      form.reset()
+      setClientName('')
+      setCompanyName('')
+      setPhone('')
+      setEmail('')
+      setMessage('')
     } catch (error) {
       setFormError(error instanceof Error ? error.message : 'Unable to send your enquiry.')
     } finally {
+      formSubmissionLock.current = false
       setFormSubmitting(false)
     }
   }
@@ -841,6 +847,9 @@ export default function ProductDetailView({ category, product, categoryVisual }:
                 )}
 
                 <form onSubmit={handleInquirySubmit} className="space-y-4">
+                  <div className="hidden" aria-hidden="true">
+                    <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-default-700 uppercase mb-1.5">
