@@ -78,28 +78,42 @@ export async function POST(request: NextRequest) {
     )
     .join('')
 
+  const provider = process.env.MAIL_PROVIDER?.trim().toLowerCase() || 'smtp'
   const host = process.env.MAIL_HOST?.trim()
   const user = process.env.MAIL_USER?.trim()
   const pass = process.env.MAIL_PASS
+  const resendApiKey = process.env.RESEND_API_KEY?.trim()
   const portValue = process.env.MAIL_PORT?.trim() || '465'
   const port = Number(portValue)
   const secureValue = process.env.MAIL_SECURE?.trim().toLowerCase()
-  const from = process.env.MAIL_FROM?.trim() || user
+  const from = process.env.MAIL_FROM?.trim() || (provider === 'smtp' ? user : undefined)
   const to = process.env.MAIL_TO?.trim() || user
-  const missingSettings = [
-    ['MAIL_HOST', host],
-    ['MAIL_USER', user],
-    ['MAIL_PASS', pass?.trim()],
-    ['MAIL_FROM or MAIL_USER', from],
-    ['MAIL_TO or MAIL_USER', to],
-  ]
-    .filter(([, value]) => !value)
-    .map(([name]) => name)
+  const missingSettings =
+    provider === 'resend'
+      ? [
+          ['RESEND_API_KEY', resendApiKey],
+          ['MAIL_FROM', from],
+          ['MAIL_TO or MAIL_USER', to],
+        ]
+          .filter(([, value]) => !value)
+          .map(([name]) => name)
+      : provider === 'smtp'
+        ? [
+            ['MAIL_HOST', host],
+            ['MAIL_USER', user],
+            ['MAIL_PASS', pass?.trim()],
+            ['MAIL_FROM or MAIL_USER', from],
+            ['MAIL_TO or MAIL_USER', to],
+          ]
+            .filter(([, value]) => !value)
+            .map(([name]) => name)
+        : []
   const invalidPort = !Number.isInteger(port) || port < 1 || port > 65535
-  const invalidSecureSetting = Boolean(secureValue && !['true', 'false'].includes(secureValue))
+  const invalidSecureSetting = provider === 'smtp' && Boolean(secureValue && !['true', 'false'].includes(secureValue))
   const configurationIssues = [
+    ...(provider !== 'smtp' && provider !== 'resend' ? ['MAIL_PROVIDER must be smtp or resend'] : []),
     ...missingSettings.map((name) => `${name} is missing`),
-    ...(invalidPort ? ['MAIL_PORT must be a number between 1 and 65535'] : []),
+    ...(provider === 'smtp' && invalidPort ? ['MAIL_PORT must be a number between 1 and 65535'] : []),
     ...(invalidSecureSetting ? ['MAIL_SECURE must be either true or false'] : []),
   ]
 
@@ -111,27 +125,56 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const secure = secureValue ? secureValue === 'true' : port === 465
-
   try {
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure,
-      auth: { user, pass },
-    })
+    const replyTo = isEmail(email) ? email : undefined
+    const bcc = process.env.MAIL_BCC?.trim() || undefined
+    const subject = subjectMap[type]
+    const text = Object.entries(data)
+      .map(([key, value]) => `${key}: ${String(value ?? '')}`)
+      .join('\n')
+    const html = `<div style="font-family:Arial,sans-serif;max-width:640px"><h2 style="color:#3c2219">${escapeHtml(subject)}</h2><table style="width:100%;border-collapse:collapse">${rows}</table></div>`
 
-    await transporter.sendMail({
-      from,
-      to,
-      bcc: process.env.MAIL_BCC?.trim() || undefined,
-      replyTo: isEmail(email) ? email : undefined,
-      subject: subjectMap[type],
-      text: Object.entries(data)
-        .map(([key, value]) => `${key}: ${String(value ?? '')}`)
-        .join('\n'),
-      html: `<div style="font-family:Arial,sans-serif;max-width:640px"><h2 style="color:#3c2219">${escapeHtml(subjectMap[type])}</h2><table style="width:100%;border-collapse:collapse">${rows}</table></div>`,
-    })
+    if (provider === 'resend') {
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from,
+          to,
+          bcc,
+          reply_to: replyTo,
+          subject,
+          text,
+          html,
+        }),
+      })
+
+      if (!response.ok) {
+        console.error('Resend email request failed with status:', response.status)
+        return NextResponse.json({ error: 'Unable to send email.' }, { status: 502 })
+      }
+    } else if (provider === 'smtp') {
+      const secure = secureValue ? secureValue === 'true' : port === 465
+      const transporter = nodemailer.createTransport({
+        host,
+        port,
+        secure,
+        auth: { user, pass },
+      })
+
+      await transporter.sendMail({
+        from,
+        to,
+        bcc,
+        replyTo,
+        subject,
+        text,
+        html,
+      })
+    }
   } catch (error) {
     console.error('Mail send failed:', error)
     return NextResponse.json({ error: 'Unable to send email.' }, { status: 502 })
