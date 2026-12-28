@@ -29,6 +29,20 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Mail configuration
+
+The contact, product enquiry, and newsletter forms send mail through SMTP. Configure these variables in the deployment platform's server-side environment settings, then redeploy:
+
+- `MAIL_HOST`: SMTP server hostname.
+- `MAIL_PORT`: SMTP port (`465` for implicit TLS or `587` for STARTTLS; defaults to `465`).
+- `MAIL_SECURE`: optional `true` or `false`; when omitted, TLS is enabled automatically for port `465`.
+- `MAIL_USER` and `MAIL_PASS`: SMTP account and password or provider-issued app password.
+- `MAIL_FROM`: optional verified sender address; defaults to `MAIL_USER`.
+- `MAIL_TO`: optional recipient address; defaults to `MAIL_USER`.
+- `MAIL_BCC`: optional blind-copy recipient.
+
+Set the variables for the production environment (and preview environments if needed). Keep credentials server-side; do not use `NEXT_PUBLIC_` prefixes or commit them to source control. SMTP access must be enabled by the mail provider, and the `MAIL_FROM` address must be authorized for the account.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

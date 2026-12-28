@@ -22,7 +22,7 @@ export type NavigationType = {
 
 const navigationData: NavigationType[] = [
   { label: 'Home', route: '/home' },
-  { label: 'About', route: '/about' },
+  { label: 'About Us', route: '/about' },
   {
     label: 'Category',
     route: '/products#categories',
@@ -125,7 +125,7 @@ const Topbar = () => {
       <div className={`${isHomePage ? 'sticky top-0' : 'absolute top-0'} z-140 w-full px-4 pt-3 pb-3 sm:px-6 lg:px-10`}>
         <div className="nav-sticky navbar mx-auto flex min-h-18 w-full items-center justify-between gap-3 rounded-2xl bg-white px-4 py-2 shadow-[0_12px_35px_-20px_rgba(60,34,25,0.45)] transition-all duration-300 sm:px-5 lg:px-6">
           <Link href="/home" className="flex shrink-0 items-center" aria-label="Goodfine home">
-            <Image src={logoDark} alt="Goodfine" className="h-14 w-auto object-contain sm:h-16" priority />
+            <Image src={logoDark} alt="Goodfine" className="h-16 w-auto object-contain sm:h-20" priority />
           </Link>
 
           <nav id="navbar" aria-label="Main navigation" className="hidden items-center justify-end gap-1 lg:flex">

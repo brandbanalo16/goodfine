@@ -107,7 +107,7 @@ const Footer = () => {
           <div className="lg:col-span-4 flex flex-col justify-between space-y-6">
             <div>
               <Link href="/home" aria-label="Goodfine Home" className="inline-flex rounded-xl bg-white p-2 transition-transform duration-300 hover:scale-[1.02]">
-                <Image src={logoLight} alt="Goodfine Wood Coatings" className="h-16 w-auto object-contain sm:h-20" priority />
+                <Image src={logoLight} alt="Goodfine Wood Coatings" className="h-20 w-auto object-contain sm:h-24" priority />
               </Link>
 
               <p className="mt-6 text-sm leading-relaxed text-[#6f564b] sm:text-base">
