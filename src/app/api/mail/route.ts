@@ -89,20 +89,26 @@ export async function POST(request: NextRequest) {
   const missingSettings = [
     ['MAIL_HOST', host],
     ['MAIL_USER', user],
-    ['MAIL_PASS', pass],
+    ['MAIL_PASS', pass?.trim()],
     ['MAIL_FROM or MAIL_USER', from],
     ['MAIL_TO or MAIL_USER', to],
   ]
     .filter(([, value]) => !value)
     .map(([name]) => name)
+  const invalidPort = !Number.isInteger(port) || port < 1 || port > 65535
+  const invalidSecureSetting = Boolean(secureValue && !['true', 'false'].includes(secureValue))
+  const configurationIssues = [
+    ...missingSettings.map((name) => `${name} is missing`),
+    ...(invalidPort ? ['MAIL_PORT must be a number between 1 and 65535'] : []),
+    ...(invalidSecureSetting ? ['MAIL_SECURE must be either true or false'] : []),
+  ]
 
-  if (missingSettings.length || !Number.isInteger(port) || port < 1 || port > 65535 || (secureValue && !['true', 'false'].includes(secureValue))) {
-    console.error('Mail service configuration is incomplete or invalid.', {
-      missingSettings,
-      invalidPort: !Number.isInteger(port) || port < 1 || port > 65535,
-      invalidSecureSetting: Boolean(secureValue && !['true', 'false'].includes(secureValue)),
-    })
-    return NextResponse.json({ error: 'Email service is not configured correctly.' }, { status: 503 })
+  if (configurationIssues.length) {
+    console.error('Mail service configuration is incomplete or invalid.', configurationIssues)
+    return NextResponse.json(
+      { error: 'Email service is not configured correctly.', details: configurationIssues },
+      { status: 503 },
+    )
   }
 
   const secure = secureValue ? secureValue === 'true' : port === 465
